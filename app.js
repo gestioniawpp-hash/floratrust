@@ -87,8 +87,17 @@
   var TYPE_LABEL = { finca:"Finca", proveedor:"Proveedor", comprador:"Comprador" };
 
   var NOTE = {
-    finca:"Te vamos a pedir: RUC, nombramiento del representante y certificaciones (Agrocalidad, FlorEcuador).",
-    comprador:"Te vamos a pedir: registro mercantil / Tax ID y referencias bancarias."
+    finca:"Finca / Productor: te pedimos RUC, nombramiento del representante y certificaciones (Agrocalidad, FlorEcuador).",
+    proveedor:"Proveedor: te pedimos RUC y certificación de tu servicio (ISO 9001, BASC, Agrocalidad).",
+    comprador:"Comprador: te pedimos registro mercantil / Tax ID y referencias bancarias.",
+    usuario:"Usuario: solo necesitás tu correo. Cuenta gratis para explorar y calificar."
+  };
+  var NAME_LABEL = { finca:"Nombre de la empresa", proveedor:"Nombre de la empresa", comprador:"Nombre de la empresa", usuario:"Tu nombre" };
+  var SUCCESS_TEXT = {
+    finca:"Te vamos a contactar para verificar tus documentos y darte tu sello de empresa verificada.",
+    proveedor:"Te vamos a contactar para verificar tus documentos y activar tu perfil de proveedor.",
+    comprador:"Te vamos a contactar para verificar tus documentos y activar tu perfil de comprador.",
+    usuario:"Tu cuenta quedó creada. Ya podés explorar el directorio y calificar."
   };
 
   function avg(c){
@@ -258,23 +267,33 @@
 
   function setRole(r){
     role = r;
-    document.getElementById("roleFinca").setAttribute("aria-pressed", r==="finca" ? "true":"false");
-    document.getElementById("roleComprador").setAttribute("aria-pressed", r==="comprador" ? "true":"false");
+    document.querySelectorAll(".role-btn").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-role")===r ? "true":"false");
+    });
     document.getElementById("roleNote").textContent = NOTE[r];
+    document.getElementById("verifyNameLabel").textContent = NAME_LABEL[r];
+    document.getElementById("verifyName").placeholder = r==="usuario" ? "Tu nombre y apellido" : "Nombre legal";
   }
-  document.getElementById("roleFinca").addEventListener("click", function(){ setRole("finca"); });
-  document.getElementById("roleComprador").addEventListener("click", function(){ setRole("comprador"); });
 
-  document.getElementById("verifyBtn").addEventListener("click", function(){
+  function openRegister(r){
     document.getElementById("verifyForm").reset();
-    setRole("finca");
+    setRole(r || "finca");
     document.getElementById("verifyForm").style.display = "";
     document.getElementById("verifySuccess").classList.remove("show");
     verifyDialog.showModal();
+  }
+
+  document.querySelectorAll(".role-btn").forEach(function(b){
+    b.addEventListener("click", function(){ setRole(b.getAttribute("data-role")); });
   });
+  document.querySelectorAll("[data-reg]").forEach(function(b){
+    b.addEventListener("click", function(){ openRegister(b.getAttribute("data-reg")); });
+  });
+  document.getElementById("verifyBtn").addEventListener("click", function(){ openRegister("finca"); });
 
   document.getElementById("verifyForm").addEventListener("submit", function(e){
     e.preventDefault();
+    document.getElementById("verifySuccessText").textContent = SUCCESS_TEXT[role];
     document.getElementById("verifyForm").style.display = "none";
     document.getElementById("verifySuccess").classList.add("show");
   });

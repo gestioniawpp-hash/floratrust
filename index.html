@@ -22,7 +22,7 @@
       </span>
       <span>Flora Trust<small>Ecuador</small></span>
     </a>
-    <button class="btn btn-gold" id="verifyBtn" style="padding:10px 18px;min-height:44px;font-size:15px;">Verificar mi empresa</button>
+    <button class="btn btn-gold" id="verifyBtn" style="padding:10px 18px;min-height:44px;font-size:15px;">Crear cuenta</button>
   </div>
 </header>
 
@@ -68,6 +68,61 @@
           <div class="num" aria-hidden="true">3</div>
           <h3>Calificación</h3>
           <p>Tras cada operación, ambas partes se evalúan. La reputación es pública y bidireccional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section class="register" aria-labelledby="regTitle">
+    <div class="container">
+      <p class="kicker">Creá tu cuenta</p>
+      <h2 class="section-title" id="regTitle">¿Qué sos? Elegí tu perfil</h2>
+      <p class="section-sub">Cada perfil tiene un registro distinto. Elegí el tuyo y te mostramos los pasos.</p>
+      <div class="reg-grid">
+        <article class="reg-card">
+          <div class="ico" aria-hidden="true">🌹</div>
+          <h3>Finca / Productor</h3>
+          <p>Producís flores en Ecuador.</p>
+          <ul>
+            <li>RUC y certificaciones</li>
+            <li>Verificación en 3–5 días</li>
+            <li>Publicás tu oferta</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-reg="finca">Registrarme</button>
+        </article>
+        <article class="reg-card">
+          <div class="ico" aria-hidden="true">📦</div>
+          <h3>Proveedor</h3>
+          <p>Insumos, empaque o logística.</p>
+          <ul>
+            <li>RUC y certificación del servicio</li>
+            <li>Verificación de la empresa</li>
+            <li>Publicás tu servicio</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-reg="proveedor">Registrarme</button>
+        </article>
+        <article class="reg-card">
+          <div class="ico" aria-hidden="true">🛒</div>
+          <h3>Comprador / Importador</h3>
+          <p>Comprás flores desde el extranjero.</p>
+          <ul>
+            <li>Registro mercantil / Tax ID</li>
+            <li>Verificación de la empresa</li>
+            <li>Accedés al directorio</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-reg="comprador">Registrarme</button>
+        </article>
+        <article class="reg-card">
+          <div class="ico" aria-hidden="true">👤</div>
+          <h3>Usuario</h3>
+          <p>Solo querés explorar o calificar.</p>
+          <ul>
+            <li>Solo necesitás tu correo</li>
+            <li>Cuenta gratis</li>
+            <li>Explorá y calificá</li>
+          </ul>
+          <button class="btn btn-primary btn-block" data-reg="usuario">Crear cuenta</button>
         </article>
       </div>
     </div>
@@ -206,26 +261,28 @@
 <dialog id="verifyDialog" aria-labelledby="verifyTitle">
   <div class="dlg">
     <div class="dlg-head">
-      <h2 id="verifyTitle">Verificar mi empresa</h2>
+      <h2 id="verifyTitle">Crear cuenta</h2>
       <button class="dlg-close" data-close aria-label="Cerrar">×</button>
     </div>
-    <p class="dlg-sub">Decinos quién sos y te contactamos para pedirte los documentos.</p>
+    <p class="dlg-sub">Elegí tu perfil y te mostramos qué necesitás para registrarte.</p>
 
     <form id="verifyForm">
-      <div class="role-pick" role="group" aria-label="Tipo de empresa">
-        <button type="button" class="role-btn" id="roleFinca" aria-pressed="true">Finca / Proveedor<br><span style="font-weight:500;font-size:13px;">en Ecuador</span></button>
-        <button type="button" class="role-btn" id="roleComprador" aria-pressed="false">Comprador<br><span style="font-weight:500;font-size:13px;">en el extranjero</span></button>
+      <div class="role-pick" role="group" aria-label="Tipo de perfil">
+        <button type="button" class="role-btn" data-role="finca" aria-pressed="true">Finca / Productor<br><span style="font-weight:500;font-size:13px;">en Ecuador</span></button>
+        <button type="button" class="role-btn" data-role="proveedor" aria-pressed="false">Proveedor<br><span style="font-weight:500;font-size:13px;">insumos, empaque, logística</span></button>
+        <button type="button" class="role-btn" data-role="comprador" aria-pressed="false">Comprador<br><span style="font-weight:500;font-size:13px;">en el extranjero</span></button>
+        <button type="button" class="role-btn" data-role="usuario" aria-pressed="false">Usuario<br><span style="font-weight:500;font-size:13px;">solo explorar</span></button>
       </div>
       <div class="role-note" id="roleNote" aria-live="polite"></div>
       <div class="field">
-        <label for="verifyName">Nombre de la empresa</label>
+        <label for="verifyName" id="verifyNameLabel">Nombre de la empresa</label>
         <input id="verifyName" type="text" required placeholder="Nombre legal">
       </div>
       <div class="field">
         <label for="verifyEmail">Tu correo</label>
         <input id="verifyEmail" type="email" required placeholder="nombre@empresa.com">
       </div>
-      <button class="btn btn-gold btn-block" type="submit">Enviar para verificación</button>
+      <button class="btn btn-gold btn-block" type="submit">Crear cuenta</button>
     </form>
 
     <div class="success" id="verifySuccess" role="status">
@@ -233,8 +290,8 @@
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
       </div>
       <h3>¡Listo!</h3>
-      <p>Te vamos a contactar para pedirte los documentos y darte tu sello de empresa verificada.</p>
-      <button class="btn btn-outline" id="verifyAgain">Enviar otra solicitud</button>
+      <p id="verifySuccessText">Te vamos a contactar para pedirte los documentos y darte tu sello de empresa verificada.</p>
+      <button class="btn btn-outline" id="verifyAgain">Crear otra cuenta</button>
     </div>
   </div>
 </dialog>
