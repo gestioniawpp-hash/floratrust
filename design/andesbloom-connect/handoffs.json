@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "01-trust-directory.html",
+  "handoffs": {
+    "01-trust-directory.html": {
+      "status": "implemented",
+      "queued": true,
+      "sentAt": "2026-12-09T03:08:52.779Z",
+      "startedAt": "2026-12-09T03:09:16.398Z",
+      "implementedAt": "2026-12-09T03:14:29.633Z",
+      "note": "Implementado como sitio estático vanilla (index.html + styles.css + app.js), sin build ni dependencias.",
+      "previewUrl": "http://127.0.0.1:4173/"
+    }
+  }
+}

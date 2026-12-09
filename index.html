@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AndesBloom Connect — Flores de Ecuador verificadas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#directorio">Saltar al directorio</a>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="17" cy="17" r="16.2" fill="#e2efe8"/>
+          <path d="M17 26c0-6 3.5-9.5 9-9.5 0 6-3.5 9.5-9 9.5Z" fill="#22604a"/>
+          <path d="M17 26c0-6-3.5-9.5-9-9.5 0 6 3.5 9.5 9 9.5Z" fill="#2f7a5e"/>
+          <path d="M17 24.5V8" stroke="#0e2b22" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>AndesBloom<small>Connect · Ecuador</small></span>
+    </a>
+    <button class="btn btn-gold" id="verifyBtn" style="padding:11px 18px;min-height:44px;font-size:15px;">Verificar mi empresa</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Flores de Ecuador, <span class="accent">solo de empresas verificadas</span></h1>
+      <p>Buscá fincas, proveedores y compradores. Todos pasan verificación antes de operar: sin fraudes ni sorpresas.</p>
+      <form class="search" id="searchForm" role="search">
+        <label for="searchInput" style="position:absolute;left:-9999px;">Buscar</label>
+        <input id="searchInput" type="search" placeholder="¿Qué buscás? ej. rosas, Quito, cajas, frío…" aria-label="Buscar empresas">
+        <button class="btn btn-gold" type="submit">Buscar</button>
+      </form>
+      <div class="hero-chips">
+        <span class="hero-chip">✓ 100% verificados</span>
+        <span class="hero-chip">★ Calificación de ambas partes</span>
+        <span class="hero-chip">🌍 Exportación directa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directory -->
+  <section class="directory" id="directorio" aria-labelledby="dirTitle">
+    <div class="container">
+      <div class="tabs" role="group" aria-label="Filtrar por tipo">
+        <button class="tab" data-type="all" aria-pressed="true">Todos</button>
+        <button class="tab" data-type="finca" aria-pressed="false">Fincas</button>
+        <button class="tab" data-type="proveedor" aria-pressed="false">Proveedores</button>
+        <button class="tab" data-type="comprador" aria-pressed="false">Compradores</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+      <div class="no-results" id="noResults">
+        <strong>No encontramos nada</strong>
+        Probá con otra palabra o tocá "Todos".
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="17" cy="17" r="16.2" fill="#1a4c3b"/>
+          <path d="M17 26c0-6 3.5-9.5 9-9.5 0 6-3.5 9.5-9 9.5Z" fill="#4f9a7b"/>
+          <path d="M17 26c0-6-3.5-9.5-9-9.5 0 6 3.5 9.5 9 9.5Z" fill="#2f7a5e"/>
+          <path d="M17 24.5V8" stroke="#e2efe8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>AndesBloom<small>Connect · Ecuador</small></span>
+    </a>
+    <a href="mailto:hola@andesbloom.ec">hola@andesbloom.ec</a>
+    <span class="note">© 2026 AndesBloom Connect. Datos de ejemplo.</span>
+  </div>
+</footer>
+
+<!-- Company dialog -->
+<dialog id="companyDialog" aria-labelledby="companyTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="companyTitle">Empresa</h2>
+      <button class="dlg-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="dlg-sub" id="companySub"></p>
+    <div class="reviews" id="reviews"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="rateFromCompany">Calificar esta empresa</button>
+      <button class="btn btn-outline" data-close>Volver</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Rate dialog -->
+<dialog id="rateDialog" aria-labelledby="rateTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="rateTitle">Dejar una calificación</h2>
+      <button class="dlg-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="dlg-sub" id="rateSub">¿Cómo fue tu experiencia?</p>
+    <form id="rateForm">
+      <div style="text-align:center;margin-bottom:6px;">
+        <div class="star-input" id="starInput" role="group" aria-label="Calificación de 1 a 5 estrellas"></div>
+        <p class="star-hint" id="starHint" aria-live="polite">Tocá las estrellas para calificar</p>
+      </div>
+      <div class="field" style="margin-top:16px;">
+        <label for="rateComment">Comentario (opcional)</label>
+        <textarea id="rateComment" placeholder="Contanos tu experiencia…"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Publicar calificación</button>
+    </form>
+  </div>
+</dialog>
+
+<!-- Verify dialog -->
+<dialog id="verifyDialog" aria-labelledby="verifyTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="verifyTitle">Verificar mi empresa</h2>
+      <button class="dlg-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="dlg-sub">Decinos quién sos y te contactamos para pedirte los documentos.</p>
+
+    <form id="verifyForm">
+      <div class="role-pick" role="group" aria-label="Tipo de empresa">
+        <button type="button" class="role-btn" id="roleFinca" aria-pressed="true">Finca / Proveedor<br><span style="font-weight:500;font-size:13px;">en Ecuador</span></button>
+        <button type="button" class="role-btn" id="roleComprador" aria-pressed="false">Comprador<br><span style="font-weight:500;font-size:13px;">en el extranjero</span></button>
+      </div>
+      <div class="role-note" id="roleNote" aria-live="polite"></div>
+      <div class="field">
+        <label for="verifyName">Nombre de la empresa</label>
+        <input id="verifyName" type="text" required placeholder="Nombre legal">
+      </div>
+      <div class="field">
+        <label for="verifyEmail">Tu correo</label>
+        <input id="verifyEmail" type="email" required placeholder="nombre@empresa.com">
+      </div>
+      <button class="btn btn-gold btn-block" type="submit">Enviar para verificación</button>
+    </form>
+
+    <div class="success" id="verifySuccess" role="status">
+      <div class="big" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+      </div>
+      <h3>¡Listo!</h3>
+      <p>Te vamos a contactar para pedirte los documentos y darte tu sello de empresa verificada.</p>
+      <button class="btn btn-outline" id="verifyAgain">Enviar otra solicitud</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AndesBloom Connect — Flores de Ecuador verificadas</title>
+<style>
+  :root{
+    --green-950:#0b211a; --green-900:#0e2b22; --green-800:#123a2d; --green-700:#1a4c3b;
+    --green-600:#22604a; --green-500:#2f7a5e; --green-300:#7fb89f; --green-200:#bfdccd;
+    --green-100:#e2efe8; --green-50:#f2f8f4; --cream:#f8faf8; --white:#fff;
+    --gray-900:#1a2420; --gray-700:#3d4a44; --gray-600:#52615a; --gray-500:#6b7a72;
+    --gray-400:#8a978f; --gray-300:#c3cdc7; --gray-200:#dfe6e1; --gray-100:#eef2ef;
+    --gold:#b98a2e; --gold-strong:#8f6a1c; --gold-soft:#f4e9cf;
+    --terracotta:#bf5b38; --terracotta-soft:#f3ddd2;
+    --success:#227a4e; --success-soft:#e0efe6;
+    --danger:#b3362b;
+    --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-xl:22px;
+    --shadow-sm:0 1px 2px rgba(14,43,34,.08); --shadow-md:0 6px 20px rgba(14,43,34,.10); --shadow-lg:0 16px 40px rgba(14,43,34,.16);
+    --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --maxw:960px;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ animation-duration:.001ms!important; transition-duration:.001ms!important; } }
+  body{ margin:0; font-family:var(--font); font-size:17px; line-height:1.5; color:var(--gray-900); background:var(--cream); }
+  :focus-visible{ outline:3px solid var(--terracotta); outline-offset:2px; border-radius:4px; }
+  .skip-link{ position:absolute; left:12px; top:-60px; z-index:200; background:#fff; color:var(--green-900); padding:10px 16px; border-radius:var(--radius-md); box-shadow:var(--shadow-md); text-decoration:none; font-weight:600; }
+  .skip-link:focus{ top:12px; }
+  .container{ max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+
+  /* Buttons */
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:700; cursor:pointer; border:1px solid transparent; border-radius:var(--radius-md); padding:14px 22px; min-height:50px; text-decoration:none; transition:background .15s var(--ease),transform .12s var(--ease); white-space:nowrap; }
+  .btn:active{ transform:translateY(1px); }
+  .btn-primary{ background:var(--green-700); color:#fff; }
+  .btn-primary:hover{ background:var(--green-800); }
+  .btn-gold{ background:var(--gold); color:#fff; }
+  .btn-gold:hover{ background:var(--gold-strong); }
+  .btn-outline{ background:#fff; border-color:var(--gray-300); color:var(--green-800); }
+  .btn-outline:hover{ border-color:var(--green-500); color:var(--green-700); }
+  .btn-block{ width:100%; }
+
+  /* Top bar */
+  .topbar{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--gray-200); }
+  .topbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; height:66px; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--green-900); font-weight:800; font-size:18px; }
+  .brand small{ display:block; font-size:10.5px; font-weight:600; color:var(--gray-500); letter-spacing:.06em; text-transform:uppercase; }
+  .brand .mark{ color:var(--green-700); flex:0 0 auto; }
+
+  /* Hero */
+  .hero{ background:linear-gradient(160deg,var(--green-900),var(--green-700)); color:var(--green-50); padding:64px 0 72px; text-align:center; }
+  .hero h1{ font-size:clamp(30px,5.5vw,46px); line-height:1.1; letter-spacing:-.02em; color:#fff; margin:0 auto 14px; max-width:640px; font-weight:800; }
+  .hero h1 .accent{ color:var(--gold); }
+  .hero p{ font-size:18px; color:var(--green-100); margin:0 auto 28px; max-width:520px; }
+  .search{ display:flex; gap:10px; max-width:560px; margin:0 auto; }
+  .search input{ flex:1; font:inherit; font-size:17px; padding:0 18px; min-height:54px; border:2px solid transparent; border-radius:var(--radius-md); background:#fff; color:var(--gray-900); }
+  .search input:focus{ border-color:var(--gold); outline:none; }
+  .hero-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:22px; }
+  .hero-chip{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--green-100); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:7px 13px; border-radius:999px; }
+
+  /* Directory */
+  .directory{ padding:40px 0 72px; }
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
+  .tab{ font:inherit; font-weight:700; font-size:15px; cursor:pointer; border:1px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:999px; padding:11px 20px; min-height:44px; transition:all .15s var(--ease); }
+  .tab:hover{ border-color:var(--green-500); color:var(--green-700); }
+  .tab[aria-pressed="true"]{ background:var(--green-700); border-color:var(--green-700); color:#fff; }
+  .count{ font-size:14px; color:var(--gray-600); margin:0 0 16px; }
+  .count strong{ color:var(--green-900); }
+
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; }
+  .card{ background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:20px; display:flex; flex-direction:column; gap:10px; transition:box-shadow .15s var(--ease),transform .15s var(--ease); }
+  .card:hover{ box-shadow:var(--shadow-md); transform:translateY(-2px); }
+  .card-top{ display:flex; align-items:center; gap:12px; }
+  .avatar{ flex:0 0 auto; width:46px; height:46px; border-radius:var(--radius-md); background:linear-gradient(140deg,var(--green-500),var(--green-700)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; }
+  .avatar.proveedor{ background:linear-gradient(140deg,var(--gold),var(--gold-strong)); }
+  .avatar.comprador{ background:linear-gradient(140deg,var(--terracotta),#8f3f22); }
+  .card h3{ margin:0; font-size:16.5px; line-height:1.25; color:var(--green-900); }
+  .card .loc{ font-size:13.5px; color:var(--gray-500); margin-top:2px; }
+  .type-tag{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--gray-500); }
+  .verified{ display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:13px; font-weight:700; color:var(--green-700); background:var(--green-50); border:1px solid var(--green-200); padding:5px 11px; border-radius:999px; }
+  .verified.pending{ color:var(--gold-strong); background:var(--gold-soft); border-color:var(--gold-soft); }
+  .rating{ font-size:15px; color:var(--gold); }
+  .rating .num{ font-weight:800; color:var(--gray-900); margin-left:4px; }
+  .rating .cnt{ color:var(--gray-500); font-size:13px; margin-left:4px; }
+
+  .no-results{ display:none; text-align:center; padding:44px 20px; background:#fff; border:1px dashed var(--gray-300); border-radius:var(--radius-lg); color:var(--gray-600); }
+  .no-results.show{ display:block; }
+  .no-results strong{ display:block; color:var(--green-900); font-size:18px; margin-bottom:6px; }
+
+  /* Footer */
+  .footer{ background:var(--green-900); color:var(--green-200); padding:36px 0; }
+  .footer-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .footer .brand{ color:#fff; }
+  .footer .brand small{ color:var(--green-300); }
+  .footer a{ color:var(--green-200); text-decoration:none; font-size:14px; }
+  .footer a:hover{ color:#fff; }
+  .footer .note{ font-size:12.5px; color:var(--green-300); }
+
+  /* Dialogs */
+  dialog{ border:none; border-radius:var(--radius-xl); padding:0; max-width:560px; width:calc(100% - 32px); box-shadow:var(--shadow-lg); color:var(--gray-900); }
+  dialog::backdrop{ background:rgba(11,33,26,.55); }
+  .dlg{ padding:28px; }
+  .dlg-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:6px; }
+  .dlg-head h2{ margin:0; font-size:22px; color:var(--green-900); line-height:1.2; }
+  .dlg-close{ background:none; border:none; cursor:pointer; width:42px; height:42px; border-radius:50%; font-size:26px; color:var(--gray-500); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
+  .dlg-close:hover{ background:var(--gray-100); color:var(--gray-900); }
+  .dlg-sub{ color:var(--gray-600); font-size:15px; margin:0 0 18px; }
+
+  .reviews{ max-height:320px; overflow:auto; display:flex; flex-direction:column; gap:12px; }
+  .review{ border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 16px; }
+  .review .r-head{ display:flex; justify-content:space-between; gap:10px; margin-bottom:4px; }
+  .review .r-author{ font-weight:700; font-size:14px; }
+  .review .r-role{ font-size:12px; color:var(--gray-500); }
+  .review .r-stars{ color:var(--gold); font-size:14px; }
+  .review p{ margin:6px 0 0; font-size:14px; color:var(--gray-700); }
+  .empty{ text-align:center; color:var(--gray-500); padding:24px; font-size:14px; }
+
+  /* Star input */
+  .star-input{ display:flex; gap:8px; justify-content:center; }
+  .star-input button{ background:none; border:none; cursor:pointer; font-size:42px; line-height:1; padding:4px; color:var(--gray-300); }
+  .star-input button.on{ color:var(--gold); }
+  .star-input button:hover{ transform:scale(1.1); }
+  .star-hint{ text-align:center; font-size:14px; color:var(--gray-500); min-height:20px; margin:4px 0 0; }
+
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:14px; font-weight:700; color:var(--gray-700); margin-bottom:6px; }
+  .field input{ width:100%; font:inherit; font-size:16px; border:1px solid var(--gray-300); border-radius:var(--radius-md); padding:12px 14px; min-height:48px; }
+  .field input:focus{ border-color:var(--green-500); outline:3px solid var(--green-100); }
+  textarea{ width:100%; font:inherit; font-size:16px; border:1px solid var(--gray-300); border-radius:var(--radius-md); padding:12px 14px; min-height:90px; resize:vertical; }
+  textarea:focus{ border-color:var(--green-500); outline:3px solid var(--green-100); }
+
+  .role-pick{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+  .role-btn{ font:inherit; font-weight:700; cursor:pointer; border:2px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:var(--radius-md); padding:16px 14px; min-height:64px; }
+  .role-btn:hover{ border-color:var(--green-500); color:var(--green-700); }
+  .role-btn[aria-pressed="true"]{ border-color:var(--green-700); background:var(--green-50); color:var(--green-800); }
+  .role-note{ font-size:13.5px; color:var(--gray-600); background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:16px; }
+
+  .success{ display:none; text-align:center; padding:36px 16px; }
+  .success.show{ display:block; }
+  .success .big{ width:60px; height:60px; margin:0 auto 14px; border-radius:50%; background:var(--success-soft); color:var(--success); display:flex; align-items:center; justify-content:center; }
+  .success h3{ color:var(--green-900); margin:0 0 8px; font-size:21px; }
+  .success p{ color:var(--gray-600); margin:0 0 18px; }
+
+  .toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(80px); background:var(--green-900); color:#fff; padding:13px 22px; border-radius:999px; font-weight:600; font-size:14.5px; box-shadow:var(--shadow-lg); opacity:0; transition:all .25s var(--ease); z-index:100; pointer-events:none; }
+  .toast.show{ transform:translateX(-50%) translateY(0); opacity:1; }
+
+  @media (max-width:600px){
+    .role-pick{ grid-template-columns:1fr; }
+    .search{ flex-direction:column; }
+    .search .btn{ width:100%; }
+    .footer-inner{ justify-content:center; text-align:center; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#directorio">Saltar al directorio</a>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="17" cy="17" r="16.2" fill="#e2efe8"/>
+          <path d="M17 26c0-6 3.5-9.5 9-9.5 0 6-3.5 9.5-9 9.5Z" fill="#22604a"/>
+          <path d="M17 26c0-6-3.5-9.5-9-9.5 0 6 3.5 9.5 9 9.5Z" fill="#2f7a5e"/>
+          <path d="M17 24.5V8" stroke="#0e2b22" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>AndesBloom<small>Connect · Ecuador</small></span>
+    </a>
+    <button class="btn btn-gold" id="verifyBtn" style="padding:11px 18px;min-height:44px;font-size:15px;">Verificar mi empresa</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Flores de Ecuador, <span class="accent">solo de empresas verificadas</span></h1>
+      <p>Buscá fincas, proveedores y compradores. Todos pasan verificación antes de operar: sin fraudes ni sorpresas.</p>
+      <form class="search" id="searchForm" role="search">
+        <label for="searchInput" style="position:absolute;left:-9999px;">Buscar</label>
+        <input id="searchInput" type="search" placeholder="¿Qué buscás? ej. rosas, Quito, cajas, frío…" aria-label="Buscar empresas">
+        <button class="btn btn-gold" type="submit">Buscar</button>
+      </form>
+      <div class="hero-chips">
+        <span class="hero-chip">✓ 100% verificados</span>
+        <span class="hero-chip">★ Calificación de ambas partes</span>
+        <span class="hero-chip">🌍 Exportación directa</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directory -->
+  <section class="directory" id="directorio" aria-labelledby="dirTitle">
+    <div class="container">
+      <div class="tabs" role="group" aria-label="Filtrar por tipo">
+        <button class="tab" data-type="all" aria-pressed="true">Todos</button>
+        <button class="tab" data-type="finca" aria-pressed="false">Fincas</button>
+        <button class="tab" data-type="proveedor" aria-pressed="false">Proveedores</button>
+        <button class="tab" data-type="comprador" aria-pressed="false">Compradores</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+      <div class="no-results" id="noResults">
+        <strong>No encontramos nada</strong>
+        Probá con otra palabra o tocá "Todos".
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="17" cy="17" r="16.2" fill="#1a4c3b"/>
+          <path d="M17 26c0-6 3.5-9.5 9-9.5 0 6-3.5 9.5-9 9.5Z" fill="#4f9a7b"/>
+          <path d="M17 26c0-6-3.5-9.5-9-9.5 0 6 3.5 9.5 9 9.5Z" fill="#2f7a5e"/>
+          <path d="M17 24.5V8" stroke="#e2efe8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>AndesBloom<small>Connect · Ecuador</small></span>
+    </a>
+    <a href="mailto:hola@andesbloom.ec">hola@andesbloom.ec</a>
+    <span class="note">© 2026 AndesBloom Connect. Datos de ejemplo.</span>
+  </div>
+</footer>
+
+<!-- Company dialog -->
+<dialog id="companyDialog" aria-labelledby="companyTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="companyTitle">Empresa</h2>
+      <button class="dlg-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="dlg-sub" id="companySub"></p>
+    <div class="reviews" id="reviews"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="rateFromCompany">Calificar esta empresa</button>
+      <button class="btn btn-outline" data-close>Volver</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Rate dialog -->
+<dialog id="rateDialog" aria-labelledby="rateTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="rateTitle">Dejar una calificación</h2>
+      <button class="dlg-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="dlg-sub" id="rateSub">¿Cómo fue tu experiencia?</p>
+    <form id="rateForm">
+      <div style="text-align:center;margin-bottom:6px;">
+        <div class="star-input" id="starInput" role="group" aria-label="Calificación de 1 a 5 estrellas"></div>
+        <p class="star-hint" id="starHint" aria-live="polite">Tocá las estrellas para calificar</p>
+      </div>
+      <div class="field" style="margin-top:16px;">
+        <label for="rateComment">Comentario (opcional)</label>
+        <textarea id="rateComment" placeholder="Contanos tu experiencia…"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Publicar calificación</button>
+    </form>
+  </div>
+</dialog>
+
+<!-- Verify dialog -->
+<dialog id="verifyDialog" aria-labelledby="verifyTitle">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="verifyTitle">Verificar mi empresa</h2>
+      <button class="dlg-close" data-close aria-label="Cerrar">×</button>
+    </div>
+    <p class="dlg-sub">Decinos quién sos y te contactamos para pedirte los documentos.</p>
+
+    <form id="verifyForm">
+      <div class="role-pick" role="group" aria-label="Tipo de empresa">
+        <button type="button" class="role-btn" id="roleFinca" aria-pressed="true">Finca / Proveedor<br><span style="font-weight:500;font-size:13px;">en Ecuador</span></button>
+        <button type="button" class="role-btn" id="roleComprador" aria-pressed="false">Comprador<br><span style="font-weight:500;font-size:13px;">en el extranjero</span></button>
+      </div>
+      <div class="role-note" id="roleNote" aria-live="polite"></div>
+      <div class="field">
+        <label for="verifyName">Nombre de la empresa</label>
+        <input id="verifyName" type="text" required placeholder="Nombre legal">
+      </div>
+      <div class="field">
+        <label for="verifyEmail">Tu correo</label>
+        <input id="verifyEmail" type="email" required placeholder="nombre@empresa.com">
+      </div>
+      <button class="btn btn-gold btn-block" type="submit">Enviar para verificación</button>
+    </form>
+
+    <div class="success" id="verifySuccess" role="status">
+      <div class="big" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>
+      </div>
+      <h3>¡Listo!</h3>
+      <p>Te vamos a contactar para pedirte los documentos y darte tu sello de empresa verificada.</p>
+      <button class="btn btn-outline" id="verifyAgain">Enviar otra solicitud</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var companies = [
+    { id:"f1", name:"Rosas de la Sierra S.A.", type:"finca", location:"Tabacundo", country:"Ecuador", verified:true,
+      reviews:[
+        {author:"Bloom Wholesale LLC", role:"Comprador · EE. UU.", stars:5, comment:"Calibre y color impecables. Despacho puntual."},
+        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Rosas llegaron perfectas, cadena de frío impecable."}
+      ] },
+    { id:"f2", name:"FlorAndina Farms", type:"finca", location:"Cayambe", country:"Ecuador", verified:true,
+      reviews:[
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Flores de verano de excelente apertura."}
+      ] },
+    { id:"f3", name:"Hacienda La Rosaleda", type:"finca", location:"Latacunga", country:"Ecuador", verified:true,
+      reviews:[
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Alstroemeria fresca y duradera."}
+      ] },
+    { id:"f4", name:"GreenValley Ecuador", type:"finca", location:"El Quinche", country:"Ecuador", verified:true,
+      reviews:[
+        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Follajes de calidad constante."}
+      ] },
+    { id:"f5", name:"Finca Los Alisos", type:"finca", location:"Pedro Moncayo", country:"Ecuador", verified:false,
+      reviews:[] },
+    { id:"p1", name:"AgroInsumos Andinos", type:"proveedor", location:"Quito", country:"Ecuador", verified:true,
+      reviews:[
+        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:4, comment:"Insumos con certificado de origen. Buenos precios."}
+      ] },
+    { id:"p2", name:"FríoCadena Logística", type:"proveedor", location:"Tababela, Quito", country:"Ecuador", verified:true,
+      reviews:[
+        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:5, comment:"Control de temperatura impecable."}
+      ] },
+    { id:"p3", name:"Empacor Ecuador", type:"proveedor", location:"Cayambe", country:"Ecuador", verified:true,
+      reviews:[
+        {author:"FlorAndina Farms", role:"Finca · Cayambe", stars:4, comment:"Cajas resistentes y a medida."}
+      ] },
+    { id:"c1", name:"Bloom Wholesale LLC", type:"comprador", location:"Miami", country:"EE. UU.", verified:true,
+      reviews:[
+        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:5, comment:"Pagos puntuales y pedidos serios."}
+      ] },
+    { id:"c2", name:"Tulip & Co B.V.", type:"comprador", location:"Ámsterdam", country:"Países Bajos", verified:true,
+      reviews:[
+        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:4, comment:"Buen volumen, paga al día."}
+      ] },
+    { id:"c3", name:"Nordic Flora AB", type:"comprador", location:"Estocolmo", country:"Suecia", verified:true,
+      reviews:[
+        {author:"GreenValley Ecuador", role:"Finca · El Quinche", stars:5, comment:"Comunicación fluida, pago puntual."}
+      ] },
+    { id:"c4", name:"Atlas Flowers Trading", type:"comprador", location:"Dubái", country:"EAU", verified:false,
+      reviews:[] }
+  ];
+
+  var TYPE_LABEL = { finca:"Finca", proveedor:"Proveedor", comprador:"Comprador" };
+
+  var NOTE = {
+    finca:"Te vamos a pedir: RUC, nombramiento del representante y certificaciones (Agrocalidad, FlorEcuador).",
+    comprador:"Te vamos a pedir: registro mercantil / Tax ID y referencias bancarias."
+  };
+
+  function avg(c){
+    if(!c.reviews.length) return 0;
+    var s = c.reviews.reduce(function(a,r){ return a + r.stars; }, 0);
+    return Math.round((s / c.reviews.length) * 10) / 10;
+  }
+  function stars(n){
+    var f = Math.round(n), out = "";
+    for(var i=1;i<=5;i++){ out += (i<=f ? "★" : "☆"); }
+    return out;
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function find(id){ for(var i=0;i<companies.length;i++){ if(companies[i].id===id) return companies[i]; } return null; }
+  function initials(n){ var p = n.replace(/[^\wÁÉÍÓÚáéíóúñÑüÜ\s]/g,"").split(/\s+/).filter(Boolean); return ((p[0]||"")[0]||"") + ((p[1]||"")[0]||""); }
+
+  /* ----- Directory ----- */
+  var state = { type:"all", query:"" };
+
+  function matches(c){
+    if(state.type!=="all" && c.type!==state.type) return false;
+    if(state.query){
+      var q = state.query.toLowerCase();
+      var hay = (c.name+" "+c.location+" "+c.country+" "+TYPE_LABEL[c.type]).toLowerCase();
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    var list = companies.filter(matches);
+    document.getElementById("count").innerHTML = "<strong>" + list.length + "</strong> resultado" + (list.length===1?"":"s");
+    document.getElementById("noResults").classList.toggle("show", list.length===0);
+
+    document.getElementById("cards").innerHTML = list.map(function(c){
+      var a = avg(c);
+      var badge = c.verified
+        ? '<span class="verified">✓ Verificada</span>'
+        : '<span class="verified pending">● En revisión</span>';
+      return '<article class="card">' +
+        '<div class="card-top">' +
+          '<div class="avatar '+c.type+'" aria-hidden="true">'+esc(initials(c.name))+'</div>' +
+          '<div>' +
+            '<span class="type-tag">'+TYPE_LABEL[c.type]+'</span>' +
+            '<h3>'+esc(c.name)+'</h3>' +
+            '<div class="loc">'+esc(c.location)+' · '+esc(c.country)+'</div>' +
+          '</div>' +
+        '</div>' +
+        badge +
+        '<div class="rating"><span aria-hidden="true">'+stars(a)+'</span>' +
+          '<span class="num">'+(a? a.toFixed(1):"—")+'</span>' +
+          '<span class="cnt">('+c.reviews.length+')</span>' +
+        '</div>' +
+        '<button class="btn btn-primary btn-block" data-open="'+c.id+'">Ver y calificar</button>' +
+      '</article>';
+    }).join("");
+
+    document.querySelectorAll("[data-open]").forEach(function(b){
+      b.addEventListener("click", function(){ openCompany(b.getAttribute("data-open")); });
+    });
+  }
+
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      state.type = t.getAttribute("data-type");
+      document.querySelectorAll(".tab").forEach(function(x){ x.setAttribute("aria-pressed", x===t ? "true":"false"); });
+      render();
+    });
+  });
+  document.getElementById("searchInput").addEventListener("input", function(){ state.query = this.value.trim(); render(); });
+  document.getElementById("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    state.query = document.getElementById("searchInput").value.trim();
+    render();
+    document.getElementById("directorio").scrollIntoView({behavior:"smooth"});
+  });
+
+  /* ----- Company dialog ----- */
+  var companyDialog = document.getElementById("companyDialog");
+  var currentId = null;
+  function openCompany(id){
+    var c = find(id); if(!c) return;
+    currentId = id;
+    document.getElementById("companyTitle").textContent = c.name;
+    document.getElementById("companySub").innerHTML =
+      (c.verified ? '<span class="verified">✓ Verificada</span> ' : '<span class="verified pending">● En revisión</span> ') +
+      esc(c.location + " · " + c.country);
+    var list = document.getElementById("reviews");
+    if(!c.reviews.length){
+      list.innerHTML = '<div class="empty">Todavía no tiene reseñas. Sé la primera persona en calificar.</div>';
+    } else {
+      list.innerHTML = c.reviews.slice().reverse().map(function(r){
+        return '<div class="review">' +
+          '<div class="r-head"><span class="r-author">'+esc(r.author)+'</span><span class="r-role">'+esc(r.role)+'</span></div>' +
+          '<span class="r-stars" aria-label="'+r.stars+' de 5">'+stars(r.stars)+'</span>' +
+          '<p>'+esc(r.comment)+'</p>' +
+        '</div>';
+      }).join("");
+    }
+    companyDialog.showModal();
+  }
+
+  /* ----- Rate dialog ----- */
+  var rateDialog = document.getElementById("rateDialog");
+  var rateStars = 0;
+
+  function buildStars(){
+    var wrap = document.getElementById("starInput");
+    wrap.innerHTML = "";
+    for(var i=1;i<=5;i++){
+      (function(n){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", n + " de 5 estrellas");
+        b.textContent = "★";
+        b.addEventListener("click", function(){ setStars(n); });
+        wrap.appendChild(b);
+      })(i);
+    }
+    setStars(0);
+  }
+  function setStars(n){
+    rateStars = n;
+    var btns = document.getElementById("starInput").querySelectorAll("button");
+    btns.forEach(function(b,idx){ b.classList.toggle("on", idx < n); });
+    document.getElementById("starHint").textContent = n ? (n + " de 5") : "Tocá las estrellas para calificar";
+  }
+
+  document.getElementById("rateFromCompany").addEventListener("click", function(){
+    companyDialog.close();
+    openRate(currentId);
+  });
+
+  function openRate(id){
+    var c = find(id); if(!c) return;
+    currentId = id;
+    var you = c.type === "comprador" ? "finca / proveedor" : "comprador";
+    document.getElementById("rateTitle").textContent = "Calificar a " + c.name;
+    document.getElementById("rateSub").textContent = "Calificás como " + you + ". Es simple: elegí las estrellas y contanos.";
+    document.getElementById("rateComment").value = "";
+    buildStars();
+    rateDialog.showModal();
+  }
+
+  document.getElementById("rateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!rateStars){ toast("Elegí una cantidad de estrellas"); return; }
+    var c = find(currentId);
+    c.reviews.push({
+      author:"Tu empresa",
+      role: c.type === "comprador" ? "Finca / proveedor" : "Comprador",
+      stars: rateStars,
+      comment: document.getElementById("rateComment").value.trim() || "Sin comentario."
+    });
+    rateDialog.close();
+    render();
+    toast("✓ Calificación publicada. El promedio se actualizó.");
+  });
+
+  /* ----- Verify dialog ----- */
+  var verifyDialog = document.getElementById("verifyDialog");
+  var role = "finca";
+
+  function setRole(r){
+    role = r;
+    document.getElementById("roleFinca").setAttribute("aria-pressed", r==="finca" ? "true":"false");
+    document.getElementById("roleComprador").setAttribute("aria-pressed", r==="comprador" ? "true":"false");
+    document.getElementById("roleNote").textContent = NOTE[r];
+  }
+  document.getElementById("roleFinca").addEventListener("click", function(){ setRole("finca"); });
+  document.getElementById("roleComprador").addEventListener("click", function(){ setRole("comprador"); });
+
+  document.getElementById("verifyBtn").addEventListener("click", function(){
+    document.getElementById("verifyForm").reset();
+    setRole("finca");
+    document.getElementById("verifyForm").style.display = "";
+    document.getElementById("verifySuccess").classList.remove("show");
+    verifyDialog.showModal();
+  });
+
+  document.getElementById("verifyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("verifyForm").style.display = "none";
+    document.getElementById("verifySuccess").classList.add("show");
+  });
+  document.getElementById("verifyAgain").addEventListener("click", function(){
+    document.getElementById("verifyForm").style.display = "";
+    document.getElementById("verifySuccess").classList.remove("show");
+  });
+
+  /* ----- Shared dialog plumbing ----- */
+  document.querySelectorAll("[data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ b.closest("dialog").close(); });
+  });
+  [companyDialog, rateDialog, verifyDialog].forEach(function(d){
+    d.addEventListener("click", function(e){ if(e.target === d) d.close(); });
+  });
+
+  /* ----- Toast ----- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ----- Init ----- */
+  setRole("finca");
+  render();
+})();
+</script>
+</body>
+</html>
