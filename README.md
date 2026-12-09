@@ -1,8 +1,8 @@
-# AndesBloom Connect
+# Flora Trust Ecuador
 
 B2B marketplace prototype for the commercialization and export of flowers from Ecuador, connecting flower farms and suppliers with international buyers. Trust is centered on mandatory document verification and bidirectional reputation.
 
-This is a static, dependency-free implementation of the design in `design/andesbloom-connect/`.
+This is a static, dependency-free implementation of the design in `design/floratrust/`.
 
 ## Stack
 
