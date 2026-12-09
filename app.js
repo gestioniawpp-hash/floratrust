@@ -84,6 +84,20 @@
       ] }
   ];
 
+  try {
+    var _saved = localStorage.getItem("floratrust.companies.v1");
+    if(_saved){ companies = JSON.parse(_saved); }
+  } catch(e){}
+
+  var EMAILS = {
+    f1:"ventas@rosasdelasierra.com", f2:"export@florandina.ec", f3:"info@larosaleda.ec",
+    f4:"ventas@greenvalley.ec", f5:"contacto@florescotopaxi.com", f6:"export@ecuadorblooms.com",
+    f7:"ventas@andinafloral.com", f8:"info@jardinescayambe.ec", f9:"losalisos@flores.ec",
+    p1:"ventas@agroinsumosandinos.com", p2:"operaciones@friocadena.com", p3:"ventas@empacor.ec",
+    p4:"contacto@econutrientes.com", c1:"buying@bloomwholesale.com", c2:"imports@tulipco.nl",
+    c3:"purchasing@nordicflora.se", c4:"trade@florimex.ae", c5:"imports@andesflower.com"
+  };
+
   var TYPE_LABEL = { finca:"Finca", proveedor:"Proveedor", comprador:"Comprador" };
 
   var NOTE = {
@@ -186,9 +200,11 @@
     var c = find(id); if(!c) return;
     currentId = id;
     document.getElementById("companyTitle").textContent = c.name;
+    var email = EMAILS[c.id] || "hola@floratrust.ec";
+    document.getElementById("contactBtn").href = "mailto:" + email + "?subject=" + encodeURIComponent("Contacto desde Flora Trust Ecuador");
     document.getElementById("companySub").innerHTML =
       (c.verified ? '<span class="verified">✓ Verificada</span> ' : '<span class="verified pending">● En revisión</span> ') +
-      esc(c.location + " · " + c.country + " — " + c.spec);
+      esc(c.location + " · " + c.country + " — " + c.spec + " · " + email);
     var list = document.getElementById("reviews");
     if(!c.reviews.length){
       list.innerHTML = '<div class="empty">Todavía no tiene reseñas. Sé la primera contraparte en calificar.</div>';
@@ -256,6 +272,7 @@
       stars: rateStars,
       comment: document.getElementById("rateComment").value.trim() || "Sin comentario."
     });
+    try { localStorage.setItem("floratrust.companies.v1", JSON.stringify(companies)); } catch(e){}
     rateDialog.close();
     render();
     toast("✓ Calificación publicada. El promedio se actualizó.");
