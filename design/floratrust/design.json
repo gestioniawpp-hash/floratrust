@@ -4,8 +4,8 @@
   "artboards": [
     {
       "file": "01-trust-directory.html",
-      "title": "Directorio de confianza (versión simple)",
-      "tradeoff": "Simplificado a lo esencial: buscador único, 4 pestañas de tipo, tarjetas con una sola acción y 3 modales mínimos. Prioriza que cualquier persona no técnica lo use sin esfuerzo sobre la densidad de información.",
+      "title": "Directorio de confianza (versión corporativa)",
+      "tradeoff": "Tonos corporativos y profesionales con todo el catálogo de flores de exportación (rosas, flores de verano, follajes, claveles, crisantemos, hortensias, tropicales) más insumos, empaque y logística de frío; filtro por categoría, certificaciones visibles y protocolo de seguridad. Simple de operar, pero cubre la cadena completa.",
       "width": 1440,
       "height": 900
     }

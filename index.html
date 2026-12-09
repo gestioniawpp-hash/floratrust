@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flora Trust Ecuador — Flores de Ecuador verificadas</title>
+<title>Flora Trust Ecuador — Marketplace B2B de flores verificadas</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
       </span>
       <span>Flora Trust<small>Ecuador</small></span>
     </a>
-    <button class="btn btn-gold" id="verifyBtn" style="padding:11px 18px;min-height:44px;font-size:15px;">Verificar mi empresa</button>
+    <button class="btn btn-gold" id="verifyBtn" style="padding:10px 18px;min-height:44px;font-size:15px;">Verificar mi empresa</button>
   </div>
 </header>
 
@@ -30,17 +30,45 @@
   <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <h1>Flores de Ecuador, <span class="accent">solo de empresas verificadas</span></h1>
-      <p>Buscá fincas, proveedores y compradores. Todos pasan verificación antes de operar: sin fraudes ni sorpresas.</p>
+      <span class="eyebrow">Marketplace B2B · Exportación · Ecuador</span>
+      <h1>Comercio de flores ecuatorianas, <span class="accent">solo entre empresas verificadas</span></h1>
+      <p>Rosas, flores de verano, follajes y más, de fincas certificadas a importadores de todo el mundo. Verificación documental obligatoria antes de operar.</p>
       <form class="search" id="searchForm" role="search">
         <label for="searchInput" style="position:absolute;left:-9999px;">Buscar</label>
-        <input id="searchInput" type="search" placeholder="¿Qué buscás? ej. rosas, Quito, cajas, frío…" aria-label="Buscar empresas">
+        <input id="searchInput" type="search" placeholder="Buscar por flor, empresa o destino (ej. rosas, follaje, Quito, Miami)…" aria-label="Buscar empresas">
         <button class="btn btn-gold" type="submit">Buscar</button>
       </form>
       <div class="hero-chips">
-        <span class="hero-chip">✓ 100% verificados</span>
-        <span class="hero-chip">★ Calificación de ambas partes</span>
-        <span class="hero-chip">🌍 Exportación directa</span>
+        <span class="hero-chip">✓ Verificación documental</span>
+        <span class="hero-chip">★ Calificación bidireccional</span>
+        <span class="hero-chip">🌱 Trazabilidad y cumplimiento</span>
+        <span class="hero-chip">🧊 Cadena de frío</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how" aria-labelledby="howTitle">
+    <div class="container">
+      <p class="kicker">Cómo funciona</p>
+      <h2 class="section-title" id="howTitle">Un proceso claro, de punta a punta</h2>
+      <p class="section-sub">Del campo al importador, con seguridad documental y reputación en cada paso.</p>
+      <div class="how-grid">
+        <article class="step">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>Verificación</h3>
+          <p>Cada empresa presenta su identidad legal, certificaciones y referencias. Nada se publica sin pasar revisión.</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>Conexión</h3>
+          <p>Buscá por flor, categoría o destino y conectá directo con la contraparte, sin intermediarios.</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>Calificación</h3>
+          <p>Tras cada operación, ambas partes se evalúan. La reputación es pública y bidireccional.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -48,17 +76,71 @@
   <!-- Directory -->
   <section class="directory" id="directorio" aria-labelledby="dirTitle">
     <div class="container">
-      <div class="tabs" role="group" aria-label="Filtrar por tipo">
-        <button class="tab" data-type="all" aria-pressed="true">Todos</button>
-        <button class="tab" data-type="finca" aria-pressed="false">Fincas</button>
-        <button class="tab" data-type="proveedor" aria-pressed="false">Proveedores</button>
-        <button class="tab" data-type="comprador" aria-pressed="false">Compradores</button>
+      <div class="dir-head">
+        <p class="kicker">Directorio verificado</p>
+        <h2 class="section-title" id="dirTitle">Fincas, proveedores y compradores</h2>
       </div>
+
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Filtrar por tipo">
+          <button class="tab" data-type="all" aria-pressed="true">Todos</button>
+          <button class="tab" data-type="finca" aria-pressed="false">Fincas</button>
+          <button class="tab" data-type="proveedor" aria-pressed="false">Proveedores</button>
+          <button class="tab" data-type="comprador" aria-pressed="false">Compradores</button>
+        </div>
+        <label for="catSelect" style="position:absolute;left:-9999px;">Filtrar por categoría</label>
+        <select class="cat-select" id="catSelect" aria-label="Filtrar por categoría">
+          <option value="all">Todas las categorías</option>
+          <option value="rosas">Rosas</option>
+          <option value="verano">Flores de verano</option>
+          <option value="follajes">Follajes y verdes</option>
+          <option value="claveles">Claveles</option>
+          <option value="crisantemos">Crisantemos y pompones</option>
+          <option value="hortensias">Hortensias</option>
+          <option value="tropicales">Tropicales y exóticas</option>
+          <option value="insumos">Insumos y agroquímicos</option>
+          <option value="empaque">Empaque y cajas</option>
+          <option value="logistica">Logística y cadena de frío</option>
+        </select>
+      </div>
+
       <p class="count" id="count" aria-live="polite"></p>
       <div class="cards" id="cards"></div>
       <div class="no-results" id="noResults">
-        <strong>No encontramos nada</strong>
-        Probá con otra palabra o tocá "Todos".
+        <strong>No encontramos resultados</strong>
+        Probá con otra palabra, otra categoría o tocá "Todos".
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance -->
+  <section class="compliance" aria-labelledby="compTitle">
+    <div class="container">
+      <p class="kicker">Seguridad y cumplimiento</p>
+      <h2 class="section-title" id="compTitle">Protegemos a toda la cadena</h2>
+      <p class="section-sub">Porque el riesgo existe de ambos lados: un comprador puede no pagar y una finca puede incumplir la calidad.</p>
+      <div class="comp-grid">
+        <article class="comp">
+          <span class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <h3>Anti-fraude</h3>
+          <p>Ninguna empresa opera sin identidad y documentos verificados. Sin empresas fantasma ni impagos sorpresa.</p>
+        </article>
+        <article class="comp">
+          <span class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>
+          </span>
+          <h3>Revisión documental</h3>
+          <p>RUC, certificaciones fitosanitarias (Agrocalidad, FlorEcuador) y referencias comerciales validadas antes de activar.</p>
+        </article>
+        <article class="comp">
+          <span class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3z"/></svg>
+          </span>
+          <h3>Reputación bidireccional</h3>
+          <p>Compradores y fincas se califican mutuamente. Incumplimientos de calidad y pagos quedan a la vista.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -78,7 +160,7 @@
       <span>Flora Trust<small>Ecuador</small></span>
     </a>
     <a href="mailto:hola@floratrust.ec">hola@floratrust.ec</a>
-    <span class="note">© 2026 Flora Trust Ecuador. Datos de ejemplo.</span>
+    <span class="note">© 2026 Flora Trust Ecuador. Marketplace B2B de exportación. Datos de ejemplo.</span>
   </div>
 </footer>
 

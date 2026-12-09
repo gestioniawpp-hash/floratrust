@@ -1,52 +1,87 @@
 (function(){
   "use strict";
 
+  var CAT = {
+    rosas:"Rosas", verano:"Flores de verano", follajes:"Follajes y verdes", claveles:"Claveles",
+    crisantemos:"Crisantemos y pompones", hortensias:"Hortensias", tropicales:"Tropicales y exóticas",
+    insumos:"Insumos y agroquímicos", empaque:"Empaque y cajas", logistica:"Logística y cadena de frío"
+  };
+
   var companies = [
-    { id:"f1", name:"Rosas de la Sierra S.A.", type:"finca", location:"Tabacundo", country:"Ecuador", verified:true,
+    // Fincas
+    { id:"f1", name:"Rosas de la Sierra S.A.", type:"finca", location:"Tabacundo, Pichincha", country:"Ecuador", category:"rosas", spec:"Rosas premium (60+ variedades), spray y garden", verified:true, certs:["FlorEcuador","Agrocalidad"],
       reviews:[
-        {author:"Bloom Wholesale LLC", role:"Comprador · EE. UU.", stars:5, comment:"Calibre y color impecables. Despacho puntual."},
-        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Rosas llegaron perfectas, cadena de frío impecable."}
+        {author:"Bloom Wholesale LLC", role:"Comprador · EE. UU.", stars:5, comment:"Calibre y color impecables. Despacho puntual y documentación completa."},
+        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Rosas llegaron perfectas, cadena de frío respetada."}
       ] },
-    { id:"f2", name:"FlorAndina Farms", type:"finca", location:"Cayambe", country:"Ecuador", verified:true,
+    { id:"f2", name:"FlorAndina Farms", type:"finca", location:"Cayambe, Pichincha", country:"Ecuador", category:"verano", spec:"Rosas, gypsophila y flores de verano", verified:true, certs:["FlorEcuador","Rainforest Alliance"],
       reviews:[
-        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Flores de verano de excelente apertura."}
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Flores de verano de excelente apertura y durabilidad."}
       ] },
-    { id:"f3", name:"Hacienda La Rosaleda", type:"finca", location:"Latacunga", country:"Ecuador", verified:true,
+    { id:"f3", name:"Hacienda La Rosaleda", type:"finca", location:"Latacunga, Cotopaxi", country:"Ecuador", category:"verano", spec:"Alstroemeria, gypsophila y girasoles", verified:true, certs:["Agrocalidad"],
       reviews:[
-        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Alstroemeria fresca y duradera."}
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Alstroemeria fresca y constante durante toda la temporada."}
       ] },
-    { id:"f4", name:"GreenValley Ecuador", type:"finca", location:"El Quinche", country:"Ecuador", verified:true,
+    { id:"f4", name:"GreenValley Ecuador", type:"finca", location:"El Quinche, Pichincha", country:"Ecuador", category:"follajes", spec:"Eucalipto, ruscus, leatherleaf y aralia", verified:true, certs:["FlorEcuador"],
       reviews:[
-        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Follajes de calidad constante."}
+        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Follajes de calidad uniforme y empaque muy cuidadoso."}
       ] },
-    { id:"f5", name:"Finca Los Alisos", type:"finca", location:"Pedro Moncayo", country:"Ecuador", verified:false,
+    { id:"f5", name:"Flores del Cotopaxi", type:"finca", location:"Salcedo, Cotopaxi", country:"Ecuador", category:"claveles", spec:"Claveles y mini clavel (dianthus)", verified:true, certs:["Agrocalidad"],
+      reviews:[
+        {author:"Bloom Wholesale LLC", role:"Comprador · EE. UU.", stars:4, comment:"Claveles de buen tallo y color. Cumplen volúmenes grandes."}
+      ] },
+    { id:"f6", name:"Ecuador Blooms Cía. Ltda.", type:"finca", location:"Machachi, Pichincha", country:"Ecuador", category:"crisantemos", spec:"Crisantemos, pompones y spider mums", verified:true, certs:["FlorEcuador","Agrocalidad"],
+      reviews:[
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:4, comment:"Pompones de muy buena apertura. Buena comunicación."}
+      ] },
+    { id:"f7", name:"Andina Floral Group", type:"finca", location:"Santo Domingo", country:"Ecuador", category:"tropicales", spec:"Hortensias, heliconias y ginger", verified:true, certs:["Rainforest Alliance"],
+      reviews:[
+        {author:"Andes Flower Imports", role:"Comprador · EE. UU.", stars:5, comment:"Tropicales exóticas de calidad sobresaliente y trazabilidad completa."}
+      ] },
+    { id:"f8", name:"Jardines del Cayambe", type:"finca", location:"Cayambe, Pichincha", country:"Ecuador", category:"hortensias", spec:"Hortensias y flores de verano", verified:true, certs:["Agrocalidad"],
+      reviews:[
+        {author:"Florimex Trading", role:"Comprador · EAU", stars:4, comment:"Hortensias con buena vida en florero. Cumplen lo pactado."}
+      ] },
+    { id:"f9", name:"Finca Los Alisos", type:"finca", location:"Pedro Moncayo, Pichincha", country:"Ecuador", category:"rosas", spec:"Rosas de exportación", verified:false, certs:[],
       reviews:[] },
-    { id:"p1", name:"AgroInsumos Andinos", type:"proveedor", location:"Quito", country:"Ecuador", verified:true,
+
+    // Proveedores
+    { id:"p1", name:"AgroInsumos Andinos", type:"proveedor", location:"Quito, Pichincha", country:"Ecuador", category:"insumos", spec:"Insumos agrícolas y agroquímicos certificados", verified:true, certs:["Agrocalidad"],
       reviews:[
-        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:4, comment:"Insumos con certificado de origen. Buenos precios."}
+        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:4, comment:"Insumos con certificado de origen. Buenos precios por volumen."}
       ] },
-    { id:"p2", name:"FríoCadena Logística", type:"proveedor", location:"Tababela, Quito", country:"Ecuador", verified:true,
+    { id:"p2", name:"FríoCadena Logística", type:"proveedor", location:"Tababela, Quito", country:"Ecuador", category:"logistica", spec:"Cadena de frío, transporte aéreo y consolidación", verified:true, certs:["ISO 9001","BASC"],
       reviews:[
-        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:5, comment:"Control de temperatura impecable."}
+        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:5, comment:"Control de temperatura impecable y tracking en tiempo real."}
       ] },
-    { id:"p3", name:"Empacor Ecuador", type:"proveedor", location:"Cayambe", country:"Ecuador", verified:true,
+    { id:"p3", name:"Empacor Ecuador", type:"proveedor", location:"Cayambe, Pichincha", country:"Ecuador", category:"empaque", spec:"Cajas de exportación y empaque certificado", verified:true, certs:["ISO 9001"],
       reviews:[
-        {author:"FlorAndina Farms", role:"Finca · Cayambe", stars:4, comment:"Cajas resistentes y a medida."}
+        {author:"FlorAndina Farms", role:"Finca · Cayambe", stars:4, comment:"Cajas resistentes y a medida. Cumplen plazos de entrega."}
       ] },
-    { id:"c1", name:"Bloom Wholesale LLC", type:"comprador", location:"Miami", country:"EE. UU.", verified:true,
+    { id:"p4", name:"EcoNutrientes S.A.", type:"proveedor", location:"Ambato, Tungurahua", country:"Ecuador", category:"insumos", spec:"Bioinsumos y nutrición vegetal", verified:true, certs:["Agrocalidad"],
       reviews:[
-        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:5, comment:"Pagos puntuales y pedidos serios."}
+        {author:"Flores del Cotopaxi", role:"Finca · Salcedo", stars:5, comment:"Bioinsumos efectivos y asesoría técnica permanente."}
       ] },
-    { id:"c2", name:"Tulip & Co B.V.", type:"comprador", location:"Ámsterdam", country:"Países Bajos", verified:true,
+
+    // Compradores
+    { id:"c1", name:"Bloom Wholesale LLC", type:"comprador", location:"Miami, Florida", country:"EE. UU.", category:"rosas", spec:"Importador de rosas premium", verified:true, certs:["Tax ID EE. UU."],
       reviews:[
-        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:4, comment:"Buen volumen, paga al día."}
+        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:5, comment:"Pagos puntuales y pedidos serios. Excelente comunicación."}
       ] },
-    { id:"c3", name:"Nordic Flora AB", type:"comprador", location:"Estocolmo", country:"Suecia", verified:true,
+    { id:"c2", name:"Tulip & Co B.V.", type:"comprador", location:"Ámsterdam", country:"Países Bajos", category:"verano", spec:"Importador de flores de verano", verified:true, certs:["KvK NL"],
       reviews:[
-        {author:"GreenValley Ecuador", role:"Finca · El Quinche", stars:5, comment:"Comunicación fluida, pago puntual."}
+        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:4, comment:"Buen volumen de compra y pago al día."}
       ] },
-    { id:"c4", name:"Atlas Flowers Trading", type:"comprador", location:"Dubái", country:"EAU", verified:false,
-      reviews:[] }
+    { id:"c3", name:"Nordic Flora AB", type:"comprador", location:"Estocolmo", country:"Suecia", category:"follajes", spec:"Importador de rosas y follajes", verified:true, certs:["VAT SE"],
+      reviews:[
+        {author:"GreenValley Ecuador", role:"Finca · El Quinche", stars:5, comment:"Comunicación fluida y pago puntual."}
+      ] },
+    { id:"c4", name:"Florimex Trading", type:"comprador", location:"Dubái", country:"EAU", category:"rosas", spec:"Importador de rosas y flores de verano", verified:false, certs:[],
+      reviews:[] },
+    { id:"c5", name:"Andes Flower Imports", type:"comprador", location:"Nueva York", country:"EE. UU.", category:"tropicales", spec:"Importador de tropicales y exóticas", verified:true, certs:["Tax ID EE. UU."],
+      reviews:[
+        {author:"Andina Floral Group", role:"Finca · Santo Domingo", stars:5, comment:"Cumple especificaciones sin sorpresas y paga puntual."}
+      ] }
   ];
 
   var TYPE_LABEL = { finca:"Finca", proveedor:"Proveedor", comprador:"Comprador" };
@@ -71,13 +106,14 @@
   function initials(n){ var p = n.replace(/[^\wÁÉÍÓÚáéíóúñÑüÜ\s]/g,"").split(/\s+/).filter(Boolean); return ((p[0]||"")[0]||"") + ((p[1]||"")[0]||""); }
 
   /* ----- Directory ----- */
-  var state = { type:"all", query:"" };
+  var state = { type:"all", category:"all", query:"" };
 
   function matches(c){
     if(state.type!=="all" && c.type!==state.type) return false;
+    if(state.category!=="all" && c.category!==state.category) return false;
     if(state.query){
       var q = state.query.toLowerCase();
-      var hay = (c.name+" "+c.location+" "+c.country+" "+TYPE_LABEL[c.type]).toLowerCase();
+      var hay = (c.name+" "+c.location+" "+c.country+" "+c.spec+" "+TYPE_LABEL[c.type]+" "+(CAT[c.category]||"")).toLowerCase();
       if(hay.indexOf(q) === -1) return false;
     }
     return true;
@@ -85,7 +121,7 @@
 
   function render(){
     var list = companies.filter(matches);
-    document.getElementById("count").innerHTML = "<strong>" + list.length + "</strong> resultado" + (list.length===1?"":"s");
+    document.getElementById("count").innerHTML = "<strong>" + list.length + "</strong> resultado" + (list.length===1?"":"s") + (state.category!=="all" ? " · " + CAT[state.category] : "");
     document.getElementById("noResults").classList.toggle("show", list.length===0);
 
     document.getElementById("cards").innerHTML = list.map(function(c){
@@ -93,6 +129,7 @@
       var badge = c.verified
         ? '<span class="verified">✓ Verificada</span>'
         : '<span class="verified pending">● En revisión</span>';
+      var certs = (c.certs||[]).map(function(x){ return '<span class="cert">'+esc(x)+'</span>'; }).join("");
       return '<article class="card">' +
         '<div class="card-top">' +
           '<div class="avatar '+c.type+'" aria-hidden="true">'+esc(initials(c.name))+'</div>' +
@@ -102,7 +139,8 @@
             '<div class="loc">'+esc(c.location)+' · '+esc(c.country)+'</div>' +
           '</div>' +
         '</div>' +
-        badge +
+        '<p class="spec">'+esc(c.spec)+'</p>' +
+        '<div class="badge-row">'+badge+certs+'</div>' +
         '<div class="rating"><span aria-hidden="true">'+stars(a)+'</span>' +
           '<span class="num">'+(a? a.toFixed(1):"—")+'</span>' +
           '<span class="cnt">('+c.reviews.length+')</span>' +
@@ -123,6 +161,7 @@
       render();
     });
   });
+  document.getElementById("catSelect").addEventListener("change", function(){ state.category = this.value; render(); });
   document.getElementById("searchInput").addEventListener("input", function(){ state.query = this.value.trim(); render(); });
   document.getElementById("searchForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -140,10 +179,10 @@
     document.getElementById("companyTitle").textContent = c.name;
     document.getElementById("companySub").innerHTML =
       (c.verified ? '<span class="verified">✓ Verificada</span> ' : '<span class="verified pending">● En revisión</span> ') +
-      esc(c.location + " · " + c.country);
+      esc(c.location + " · " + c.country + " — " + c.spec);
     var list = document.getElementById("reviews");
     if(!c.reviews.length){
-      list.innerHTML = '<div class="empty">Todavía no tiene reseñas. Sé la primera persona en calificar.</div>';
+      list.innerHTML = '<div class="empty">Todavía no tiene reseñas. Sé la primera contraparte en calificar.</div>';
     } else {
       list.innerHTML = c.reviews.slice().reverse().map(function(r){
         return '<div class="review">' +
@@ -192,7 +231,7 @@
     currentId = id;
     var you = c.type === "comprador" ? "finca / proveedor" : "comprador";
     document.getElementById("rateTitle").textContent = "Calificar a " + c.name;
-    document.getElementById("rateSub").textContent = "Calificás como " + you + ". Es simple: elegí las estrellas y contanos.";
+    document.getElementById("rateSub").textContent = "Calificás como " + you + ". Elegí las estrellas y contanos tu experiencia.";
     document.getElementById("rateComment").value = "";
     buildStars();
     rateDialog.showModal();

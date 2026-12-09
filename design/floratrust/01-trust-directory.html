@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flora Trust Ecuador — Flores de Ecuador verificadas</title>
+<title>Flora Trust Ecuador — Marketplace B2B de flores verificadas</title>
 <style>
   :root{
     --green-950:#0b211a; --green-900:#0e2b22; --green-800:#123a2d; --green-700:#1a4c3b;
@@ -13,25 +13,26 @@
     --gray-400:#8a978f; --gray-300:#c3cdc7; --gray-200:#dfe6e1; --gray-100:#eef2ef;
     --gold:#b98a2e; --gold-strong:#8f6a1c; --gold-soft:#f4e9cf;
     --terracotta:#bf5b38; --terracotta-soft:#f3ddd2;
-    --success:#227a4e; --success-soft:#e0efe6;
-    --danger:#b3362b;
-    --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-xl:22px;
+    --success:#227a4e; --success-soft:#e0efe6; --danger:#b3362b;
+    --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-xl:20px;
     --shadow-sm:0 1px 2px rgba(14,43,34,.08); --shadow-md:0 6px 20px rgba(14,43,34,.10); --shadow-lg:0 16px 40px rgba(14,43,34,.16);
     --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    --maxw:960px;
-    --ease:cubic-bezier(.4,0,.2,1);
+    --maxw:1120px; --ease:cubic-bezier(.4,0,.2,1);
   }
   *,*::before,*::after{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
   @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } *{ animation-duration:.001ms!important; transition-duration:.001ms!important; } }
-  body{ margin:0; font-family:var(--font); font-size:17px; line-height:1.5; color:var(--gray-900); background:var(--cream); }
+  body{ margin:0; font-family:var(--font); font-size:16px; line-height:1.55; color:var(--gray-900); background:var(--cream); }
   :focus-visible{ outline:3px solid var(--terracotta); outline-offset:2px; border-radius:4px; }
   .skip-link{ position:absolute; left:12px; top:-60px; z-index:200; background:#fff; color:var(--green-900); padding:10px 16px; border-radius:var(--radius-md); box-shadow:var(--shadow-md); text-decoration:none; font-weight:600; }
   .skip-link:focus{ top:12px; }
   .container{ max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+  .kicker{ font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--terracotta); margin:0 0 6px; }
+  .section-title{ font-size:clamp(24px,3.5vw,32px); letter-spacing:-.02em; line-height:1.15; margin:0; color:var(--green-900); }
+  .section-sub{ font-size:16px; color:var(--gray-600); margin:8px 0 0; max-width:640px; }
 
   /* Buttons */
-  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:700; cursor:pointer; border:1px solid transparent; border-radius:var(--radius-md); padding:14px 22px; min-height:50px; text-decoration:none; transition:background .15s var(--ease),transform .12s var(--ease); white-space:nowrap; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:700; cursor:pointer; border:1px solid transparent; border-radius:var(--radius-md); padding:13px 20px; min-height:48px; text-decoration:none; transition:background .15s var(--ease),transform .12s var(--ease); white-space:nowrap; }
   .btn:active{ transform:translateY(1px); }
   .btn-primary{ background:var(--green-700); color:#fff; }
   .btn-primary:hover{ background:var(--green-800); }
@@ -42,54 +43,78 @@
   .btn-block{ width:100%; }
 
   /* Top bar */
-  .topbar{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--gray-200); }
+  .topbar{ position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--gray-200); }
   .topbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; height:66px; }
-  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--green-900); font-weight:800; font-size:18px; }
-  .brand small{ display:block; font-size:10.5px; font-weight:600; color:var(--gray-500); letter-spacing:.06em; text-transform:uppercase; }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--green-900); font-weight:800; font-size:18px; letter-spacing:-.01em; }
+  .brand small{ display:block; font-size:10.5px; font-weight:700; color:var(--gray-500); letter-spacing:.08em; text-transform:uppercase; }
   .brand .mark{ color:var(--green-700); flex:0 0 auto; }
 
   /* Hero */
-  .hero{ background:linear-gradient(160deg,var(--green-900),var(--green-700)); color:var(--green-50); padding:64px 0 72px; text-align:center; }
-  .hero h1{ font-size:clamp(30px,5.5vw,46px); line-height:1.1; letter-spacing:-.02em; color:#fff; margin:0 auto 14px; max-width:640px; font-weight:800; }
+  .hero{ background:linear-gradient(160deg,var(--green-900) 0%,var(--green-800) 60%,var(--green-700) 100%); color:var(--green-50); padding:64px 0 72px; text-align:center; }
+  .hero .eyebrow{ display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-soft); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:6px 13px; border-radius:999px; margin-bottom:18px; }
+  .hero h1{ font-size:clamp(30px,5.5vw,46px); line-height:1.08; letter-spacing:-.02em; color:#fff; margin:0 auto 14px; max-width:700px; font-weight:800; }
   .hero h1 .accent{ color:var(--gold); }
-  .hero p{ font-size:18px; color:var(--green-100); margin:0 auto 28px; max-width:520px; }
-  .search{ display:flex; gap:10px; max-width:560px; margin:0 auto; }
-  .search input{ flex:1; font:inherit; font-size:17px; padding:0 18px; min-height:54px; border:2px solid transparent; border-radius:var(--radius-md); background:#fff; color:var(--gray-900); }
+  .hero p{ font-size:17px; color:var(--green-100); margin:0 auto 26px; max-width:560px; }
+  .search{ display:flex; gap:10px; max-width:600px; margin:0 auto; }
+  .search input{ flex:1; font:inherit; font-size:16px; padding:0 18px; min-height:54px; border:2px solid transparent; border-radius:var(--radius-md); background:#fff; color:var(--gray-900); }
   .search input:focus{ border-color:var(--gold); outline:none; }
-  .hero-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:22px; }
-  .hero-chip{ display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--green-100); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:7px 13px; border-radius:999px; }
+  .hero-chips{ display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:20px; }
+  .hero-chip{ display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--green-100); background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); padding:7px 13px; border-radius:999px; }
+
+  /* How it works */
+  .how{ padding:56px 0; background:var(--white); border-bottom:1px solid var(--gray-100); }
+  .how-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:28px; }
+  .step{ background:var(--cream); border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:24px; }
+  .step .num{ width:38px; height:38px; border-radius:50%; background:var(--green-700); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; margin-bottom:14px; }
+  .step h3{ margin:0 0 6px; font-size:17px; color:var(--green-900); }
+  .step p{ margin:0; font-size:14.5px; color:var(--gray-600); }
 
   /* Directory */
-  .directory{ padding:40px 0 72px; }
-  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
-  .tab{ font:inherit; font-weight:700; font-size:15px; cursor:pointer; border:1px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:999px; padding:11px 20px; min-height:44px; transition:all .15s var(--ease); }
+  .directory{ padding:48px 0 64px; }
+  .dir-head{ margin-bottom:22px; }
+  .toolbar{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:20px; }
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tab{ font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; border:1px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:999px; padding:10px 18px; min-height:42px; transition:all .15s var(--ease); }
   .tab:hover{ border-color:var(--green-500); color:var(--green-700); }
   .tab[aria-pressed="true"]{ background:var(--green-700); border-color:var(--green-700); color:#fff; }
-  .count{ font-size:14px; color:var(--gray-600); margin:0 0 16px; }
+  .cat-select{ font:inherit; font-size:14.5px; font-weight:600; color:var(--gray-800); border:1px solid var(--gray-300); border-radius:var(--radius-md); padding:0 12px; min-height:42px; background:#fff; cursor:pointer; margin-left:auto; }
+  .cat-select:focus{ border-color:var(--green-500); outline:3px solid var(--green-100); }
+  .count{ font-size:14px; color:var(--gray-600); margin:16px 0 14px; }
   .count strong{ color:var(--green-900); }
 
-  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:16px; }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
   .card{ background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:20px; display:flex; flex-direction:column; gap:10px; transition:box-shadow .15s var(--ease),transform .15s var(--ease); }
   .card:hover{ box-shadow:var(--shadow-md); transform:translateY(-2px); }
-  .card-top{ display:flex; align-items:center; gap:12px; }
-  .avatar{ flex:0 0 auto; width:46px; height:46px; border-radius:var(--radius-md); background:linear-gradient(140deg,var(--green-500),var(--green-700)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; }
+  .card-top{ display:flex; align-items:flex-start; gap:12px; }
+  .avatar{ flex:0 0 auto; width:46px; height:46px; border-radius:var(--radius-md); background:linear-gradient(140deg,var(--green-500),var(--green-700)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px; }
   .avatar.proveedor{ background:linear-gradient(140deg,var(--gold),var(--gold-strong)); }
   .avatar.comprador{ background:linear-gradient(140deg,var(--terracotta),#8f3f22); }
   .card h3{ margin:0; font-size:16.5px; line-height:1.25; color:var(--green-900); }
-  .card .loc{ font-size:13.5px; color:var(--gray-500); margin-top:2px; }
+  .card .loc{ font-size:13px; color:var(--gray-500); margin-top:2px; }
   .type-tag{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--gray-500); }
-  .verified{ display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:13px; font-weight:700; color:var(--green-700); background:var(--green-50); border:1px solid var(--green-200); padding:5px 11px; border-radius:999px; }
+  .card .spec{ font-size:13.5px; color:var(--gray-600); margin:0; }
+  .badge-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .verified{ display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:700; color:var(--green-700); background:var(--green-50); border:1px solid var(--green-200); padding:4px 10px; border-radius:999px; }
   .verified.pending{ color:var(--gold-strong); background:var(--gold-soft); border-color:var(--gold-soft); }
-  .rating{ font-size:15px; color:var(--gold); }
+  .cert{ display:inline-flex; align-items:center; font-size:11.5px; font-weight:600; color:var(--gray-600); background:var(--gray-100); border:1px solid var(--gray-200); padding:3px 9px; border-radius:999px; }
+  .rating{ font-size:14.5px; color:var(--gold); }
   .rating .num{ font-weight:800; color:var(--gray-900); margin-left:4px; }
-  .rating .cnt{ color:var(--gray-500); font-size:13px; margin-left:4px; }
+  .rating .cnt{ color:var(--gray-500); font-size:12.5px; margin-left:4px; }
 
   .no-results{ display:none; text-align:center; padding:44px 20px; background:#fff; border:1px dashed var(--gray-300); border-radius:var(--radius-lg); color:var(--gray-600); }
   .no-results.show{ display:block; }
   .no-results strong{ display:block; color:var(--green-900); font-size:18px; margin-bottom:6px; }
 
+  /* Compliance */
+  .compliance{ padding:56px 0; background:var(--green-50); border-top:1px solid var(--green-100); }
+  .comp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:28px; }
+  .comp{ background:#fff; border:1px solid var(--green-200); border-radius:var(--radius-lg); padding:24px; }
+  .comp .ico{ color:var(--green-600); margin-bottom:10px; }
+  .comp h3{ margin:0 0 6px; font-size:16.5px; color:var(--green-900); }
+  .comp p{ margin:0; font-size:14px; color:var(--gray-600); }
+
   /* Footer */
-  .footer{ background:var(--green-900); color:var(--green-200); padding:36px 0; }
+  .footer{ background:var(--green-900); color:var(--green-200); padding:40px 0; }
   .footer-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   .footer .brand{ color:#fff; }
   .footer .brand small{ color:var(--green-300); }
@@ -98,16 +123,16 @@
   .footer .note{ font-size:12.5px; color:var(--green-300); }
 
   /* Dialogs */
-  dialog{ border:none; border-radius:var(--radius-xl); padding:0; max-width:560px; width:calc(100% - 32px); box-shadow:var(--shadow-lg); color:var(--gray-900); }
+  dialog{ border:none; border-radius:var(--radius-xl); padding:0; max-width:580px; width:calc(100% - 32px); box-shadow:var(--shadow-lg); color:var(--gray-900); }
   dialog::backdrop{ background:rgba(11,33,26,.55); }
   .dlg{ padding:28px; }
   .dlg-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:6px; }
-  .dlg-head h2{ margin:0; font-size:22px; color:var(--green-900); line-height:1.2; }
+  .dlg-head h2{ margin:0; font-size:21px; color:var(--green-900); line-height:1.2; }
   .dlg-close{ background:none; border:none; cursor:pointer; width:42px; height:42px; border-radius:50%; font-size:26px; color:var(--gray-500); display:flex; align-items:center; justify-content:center; flex:0 0 auto; }
   .dlg-close:hover{ background:var(--gray-100); color:var(--gray-900); }
-  .dlg-sub{ color:var(--gray-600); font-size:15px; margin:0 0 18px; }
+  .dlg-sub{ color:var(--gray-600); font-size:14.5px; margin:0 0 16px; }
 
-  .reviews{ max-height:320px; overflow:auto; display:flex; flex-direction:column; gap:12px; }
+  .reviews{ max-height:300px; overflow:auto; display:flex; flex-direction:column; gap:12px; }
   .review{ border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:14px 16px; }
   .review .r-head{ display:flex; justify-content:space-between; gap:10px; margin-bottom:4px; }
   .review .r-author{ font-weight:700; font-size:14px; }
@@ -116,7 +141,6 @@
   .review p{ margin:6px 0 0; font-size:14px; color:var(--gray-700); }
   .empty{ text-align:center; color:var(--gray-500); padding:24px; font-size:14px; }
 
-  /* Star input */
   .star-input{ display:flex; gap:8px; justify-content:center; }
   .star-input button{ background:none; border:none; cursor:pointer; font-size:42px; line-height:1; padding:4px; color:var(--gray-300); }
   .star-input button.on{ color:var(--gold); }
@@ -130,8 +154,8 @@
   textarea{ width:100%; font:inherit; font-size:16px; border:1px solid var(--gray-300); border-radius:var(--radius-md); padding:12px 14px; min-height:90px; resize:vertical; }
   textarea:focus{ border-color:var(--green-500); outline:3px solid var(--green-100); }
 
-  .role-pick{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
-  .role-btn{ font:inherit; font-weight:700; cursor:pointer; border:2px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:var(--radius-md); padding:16px 14px; min-height:64px; }
+  .role-pick{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .role-btn{ font:inherit; font-weight:700; cursor:pointer; border:2px solid var(--gray-300); background:#fff; color:var(--gray-700); border-radius:var(--radius-md); padding:15px 14px; min-height:62px; }
   .role-btn:hover{ border-color:var(--green-500); color:var(--green-700); }
   .role-btn[aria-pressed="true"]{ border-color:var(--green-700); background:var(--green-50); color:var(--green-800); }
   .role-note{ font-size:13.5px; color:var(--gray-600); background:var(--gray-50); border:1px solid var(--gray-200); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:16px; }
@@ -145,7 +169,9 @@
   .toast{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(80px); background:var(--green-900); color:#fff; padding:13px 22px; border-radius:999px; font-weight:600; font-size:14.5px; box-shadow:var(--shadow-lg); opacity:0; transition:all .25s var(--ease); z-index:100; pointer-events:none; }
   .toast.show{ transform:translateX(-50%) translateY(0); opacity:1; }
 
-  @media (max-width:600px){
+  @media (max-width:760px){
+    .how-grid,.comp-grid{ grid-template-columns:1fr; }
+    .cat-select{ margin-left:0; width:100%; }
     .role-pick{ grid-template-columns:1fr; }
     .search{ flex-direction:column; }
     .search .btn{ width:100%; }
@@ -169,7 +195,7 @@
       </span>
       <span>Flora Trust<small>Ecuador</small></span>
     </a>
-    <button class="btn btn-gold" id="verifyBtn" style="padding:11px 18px;min-height:44px;font-size:15px;">Verificar mi empresa</button>
+    <button class="btn btn-gold" id="verifyBtn" style="padding:10px 18px;min-height:44px;font-size:15px;">Verificar mi empresa</button>
   </div>
 </header>
 
@@ -177,17 +203,45 @@
   <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <h1>Flores de Ecuador, <span class="accent">solo de empresas verificadas</span></h1>
-      <p>Buscá fincas, proveedores y compradores. Todos pasan verificación antes de operar: sin fraudes ni sorpresas.</p>
+      <span class="eyebrow">Marketplace B2B · Exportación · Ecuador</span>
+      <h1>Comercio de flores ecuatorianas, <span class="accent">solo entre empresas verificadas</span></h1>
+      <p>Rosas, flores de verano, follajes y más, de fincas certificadas a importadores de todo el mundo. Verificación documental obligatoria antes de operar.</p>
       <form class="search" id="searchForm" role="search">
         <label for="searchInput" style="position:absolute;left:-9999px;">Buscar</label>
-        <input id="searchInput" type="search" placeholder="¿Qué buscás? ej. rosas, Quito, cajas, frío…" aria-label="Buscar empresas">
+        <input id="searchInput" type="search" placeholder="Buscar por flor, empresa o destino (ej. rosas, follaje, Quito, Miami)…" aria-label="Buscar empresas">
         <button class="btn btn-gold" type="submit">Buscar</button>
       </form>
       <div class="hero-chips">
-        <span class="hero-chip">✓ 100% verificados</span>
-        <span class="hero-chip">★ Calificación de ambas partes</span>
-        <span class="hero-chip">🌍 Exportación directa</span>
+        <span class="hero-chip">✓ Verificación documental</span>
+        <span class="hero-chip">★ Calificación bidireccional</span>
+        <span class="hero-chip">🌱 Trazabilidad y cumplimiento</span>
+        <span class="hero-chip">🧊 Cadena de frío</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how" aria-labelledby="howTitle">
+    <div class="container">
+      <p class="kicker">Cómo funciona</p>
+      <h2 class="section-title" id="howTitle">Un proceso claro, de punta a punta</h2>
+      <p class="section-sub">Del campo al importador, con seguridad documental y reputación en cada paso.</p>
+      <div class="how-grid">
+        <article class="step">
+          <div class="num" aria-hidden="true">1</div>
+          <h3>Verificación</h3>
+          <p>Cada empresa presenta su identidad legal, certificaciones y referencias. Nada se publica sin pasar revisión.</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">2</div>
+          <h3>Conexión</h3>
+          <p>Buscá por flor, categoría o destino y conectá directo con la contraparte, sin intermediarios.</p>
+        </article>
+        <article class="step">
+          <div class="num" aria-hidden="true">3</div>
+          <h3>Calificación</h3>
+          <p>Tras cada operación, ambas partes se evalúan. La reputación es pública y bidireccional.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -195,17 +249,71 @@
   <!-- Directory -->
   <section class="directory" id="directorio" aria-labelledby="dirTitle">
     <div class="container">
-      <div class="tabs" role="group" aria-label="Filtrar por tipo">
-        <button class="tab" data-type="all" aria-pressed="true">Todos</button>
-        <button class="tab" data-type="finca" aria-pressed="false">Fincas</button>
-        <button class="tab" data-type="proveedor" aria-pressed="false">Proveedores</button>
-        <button class="tab" data-type="comprador" aria-pressed="false">Compradores</button>
+      <div class="dir-head">
+        <p class="kicker">Directorio verificado</p>
+        <h2 class="section-title" id="dirTitle">Fincas, proveedores y compradores</h2>
       </div>
+
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Filtrar por tipo">
+          <button class="tab" data-type="all" aria-pressed="true">Todos</button>
+          <button class="tab" data-type="finca" aria-pressed="false">Fincas</button>
+          <button class="tab" data-type="proveedor" aria-pressed="false">Proveedores</button>
+          <button class="tab" data-type="comprador" aria-pressed="false">Compradores</button>
+        </div>
+        <label for="catSelect" style="position:absolute;left:-9999px;">Filtrar por categoría</label>
+        <select class="cat-select" id="catSelect" aria-label="Filtrar por categoría">
+          <option value="all">Todas las categorías</option>
+          <option value="rosas">Rosas</option>
+          <option value="verano">Flores de verano</option>
+          <option value="follajes">Follajes y verdes</option>
+          <option value="claveles">Claveles</option>
+          <option value="crisantemos">Crisantemos y pompones</option>
+          <option value="hortensias">Hortensias</option>
+          <option value="tropicales">Tropicales y exóticas</option>
+          <option value="insumos">Insumos y agroquímicos</option>
+          <option value="empaque">Empaque y cajas</option>
+          <option value="logistica">Logística y cadena de frío</option>
+        </select>
+      </div>
+
       <p class="count" id="count" aria-live="polite"></p>
       <div class="cards" id="cards"></div>
       <div class="no-results" id="noResults">
-        <strong>No encontramos nada</strong>
-        Probá con otra palabra o tocá "Todos".
+        <strong>No encontramos resultados</strong>
+        Probá con otra palabra, otra categoría o tocá "Todos".
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance -->
+  <section class="compliance" aria-labelledby="compTitle">
+    <div class="container">
+      <p class="kicker">Seguridad y cumplimiento</p>
+      <h2 class="section-title" id="compTitle">Protegemos a toda la cadena</h2>
+      <p class="section-sub">Porque el riesgo existe de ambos lados: un comprador puede no pagar y una finca puede incumplir la calidad.</p>
+      <div class="comp-grid">
+        <article class="comp">
+          <span class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <h3>Anti-fraude</h3>
+          <p>Ninguna empresa opera sin identidad y documentos verificados. Sin empresas fantasma ni impagos sorpresa.</p>
+        </article>
+        <article class="comp">
+          <span class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>
+          </span>
+          <h3>Revisión documental</h3>
+          <p>RUC, certificaciones fitosanitarias (Agrocalidad, FlorEcuador) y referencias comerciales validadas antes de activar.</p>
+        </article>
+        <article class="comp">
+          <span class="ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3z"/></svg>
+          </span>
+          <h3>Reputación bidireccional</h3>
+          <p>Compradores y fincas se califican mutuamente. Incumplimientos de calidad y pagos quedan a la vista.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -225,7 +333,7 @@
       <span>Flora Trust<small>Ecuador</small></span>
     </a>
     <a href="mailto:hola@floratrust.ec">hola@floratrust.ec</a>
-    <span class="note">© 2026 Flora Trust Ecuador. Datos de ejemplo.</span>
+    <span class="note">© 2026 Flora Trust Ecuador. Marketplace B2B de exportación. Datos de ejemplo.</span>
   </div>
 </footer>
 
@@ -310,52 +418,87 @@
 (function(){
   "use strict";
 
+  var CAT = {
+    rosas:"Rosas", verano:"Flores de verano", follajes:"Follajes y verdes", claveles:"Claveles",
+    crisantemos:"Crisantemos y pompones", hortensias:"Hortensias", tropicales:"Tropicales y exóticas",
+    insumos:"Insumos y agroquímicos", empaque:"Empaque y cajas", logistica:"Logística y cadena de frío"
+  };
+
   var companies = [
-    { id:"f1", name:"Rosas de la Sierra S.A.", type:"finca", location:"Tabacundo", country:"Ecuador", verified:true,
+    // Fincas
+    { id:"f1", name:"Rosas de la Sierra S.A.", type:"finca", location:"Tabacundo, Pichincha", country:"Ecuador", category:"rosas", spec:"Rosas premium (60+ variedades), spray y garden", verified:true, certs:["FlorEcuador","Agrocalidad"],
       reviews:[
-        {author:"Bloom Wholesale LLC", role:"Comprador · EE. UU.", stars:5, comment:"Calibre y color impecables. Despacho puntual."},
-        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Rosas llegaron perfectas, cadena de frío impecable."}
+        {author:"Bloom Wholesale LLC", role:"Comprador · EE. UU.", stars:5, comment:"Calibre y color impecables. Despacho puntual y documentación completa."},
+        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Rosas llegaron perfectas, cadena de frío respetada."}
       ] },
-    { id:"f2", name:"FlorAndina Farms", type:"finca", location:"Cayambe", country:"Ecuador", verified:true,
+    { id:"f2", name:"FlorAndina Farms", type:"finca", location:"Cayambe, Pichincha", country:"Ecuador", category:"verano", spec:"Rosas, gypsophila y flores de verano", verified:true, certs:["FlorEcuador","Rainforest Alliance"],
       reviews:[
-        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Flores de verano de excelente apertura."}
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Flores de verano de excelente apertura y durabilidad."}
       ] },
-    { id:"f3", name:"Hacienda La Rosaleda", type:"finca", location:"Latacunga", country:"Ecuador", verified:true,
+    { id:"f3", name:"Hacienda La Rosaleda", type:"finca", location:"Latacunga, Cotopaxi", country:"Ecuador", category:"verano", spec:"Alstroemeria, gypsophila y girasoles", verified:true, certs:["Agrocalidad"],
       reviews:[
-        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Alstroemeria fresca y duradera."}
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:5, comment:"Alstroemeria fresca y constante durante toda la temporada."}
       ] },
-    { id:"f4", name:"GreenValley Ecuador", type:"finca", location:"El Quinche", country:"Ecuador", verified:true,
+    { id:"f4", name:"GreenValley Ecuador", type:"finca", location:"El Quinche, Pichincha", country:"Ecuador", category:"follajes", spec:"Eucalipto, ruscus, leatherleaf y aralia", verified:true, certs:["FlorEcuador"],
       reviews:[
-        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Follajes de calidad constante."}
+        {author:"Nordic Flora AB", role:"Comprador · Suecia", stars:5, comment:"Follajes de calidad uniforme y empaque muy cuidadoso."}
       ] },
-    { id:"f5", name:"Finca Los Alisos", type:"finca", location:"Pedro Moncayo", country:"Ecuador", verified:false,
+    { id:"f5", name:"Flores del Cotopaxi", type:"finca", location:"Salcedo, Cotopaxi", country:"Ecuador", category:"claveles", spec:"Claveles y mini clavel (dianthus)", verified:true, certs:["Agrocalidad"],
+      reviews:[
+        {author:"Bloom Wholesale LLC", role:"Comprador · EE. UU.", stars:4, comment:"Claveles de buen tallo y color. Cumplen volúmenes grandes."}
+      ] },
+    { id:"f6", name:"Ecuador Blooms Cía. Ltda.", type:"finca", location:"Machachi, Pichincha", country:"Ecuador", category:"crisantemos", spec:"Crisantemos, pompones y spider mums", verified:true, certs:["FlorEcuador","Agrocalidad"],
+      reviews:[
+        {author:"Tulip & Co B.V.", role:"Comprador · Países Bajos", stars:4, comment:"Pompones de muy buena apertura. Buena comunicación."}
+      ] },
+    { id:"f7", name:"Andina Floral Group", type:"finca", location:"Santo Domingo", country:"Ecuador", category:"tropicales", spec:"Hortensias, heliconias y ginger", verified:true, certs:["Rainforest Alliance"],
+      reviews:[
+        {author:"Andes Flower Imports", role:"Comprador · EE. UU.", stars:5, comment:"Tropicales exóticas de calidad sobresaliente y trazabilidad completa."}
+      ] },
+    { id:"f8", name:"Jardines del Cayambe", type:"finca", location:"Cayambe, Pichincha", country:"Ecuador", category:"hortensias", spec:"Hortensias y flores de verano", verified:true, certs:["Agrocalidad"],
+      reviews:[
+        {author:"Florimex Trading", role:"Comprador · EAU", stars:4, comment:"Hortensias con buena vida en florero. Cumplen lo pactado."}
+      ] },
+    { id:"f9", name:"Finca Los Alisos", type:"finca", location:"Pedro Moncayo, Pichincha", country:"Ecuador", category:"rosas", spec:"Rosas de exportación", verified:false, certs:[],
       reviews:[] },
-    { id:"p1", name:"AgroInsumos Andinos", type:"proveedor", location:"Quito", country:"Ecuador", verified:true,
+
+    // Proveedores
+    { id:"p1", name:"AgroInsumos Andinos", type:"proveedor", location:"Quito, Pichincha", country:"Ecuador", category:"insumos", spec:"Insumos agrícolas y agroquímicos certificados", verified:true, certs:["Agrocalidad"],
       reviews:[
-        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:4, comment:"Insumos con certificado de origen. Buenos precios."}
+        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:4, comment:"Insumos con certificado de origen. Buenos precios por volumen."}
       ] },
-    { id:"p2", name:"FríoCadena Logística", type:"proveedor", location:"Tababela, Quito", country:"Ecuador", verified:true,
+    { id:"p2", name:"FríoCadena Logística", type:"proveedor", location:"Tababela, Quito", country:"Ecuador", category:"logistica", spec:"Cadena de frío, transporte aéreo y consolidación", verified:true, certs:["ISO 9001","BASC"],
       reviews:[
-        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:5, comment:"Control de temperatura impecable."}
+        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:5, comment:"Control de temperatura impecable y tracking en tiempo real."}
       ] },
-    { id:"p3", name:"Empacor Ecuador", type:"proveedor", location:"Cayambe", country:"Ecuador", verified:true,
+    { id:"p3", name:"Empacor Ecuador", type:"proveedor", location:"Cayambe, Pichincha", country:"Ecuador", category:"empaque", spec:"Cajas de exportación y empaque certificado", verified:true, certs:["ISO 9001"],
       reviews:[
-        {author:"FlorAndina Farms", role:"Finca · Cayambe", stars:4, comment:"Cajas resistentes y a medida."}
+        {author:"FlorAndina Farms", role:"Finca · Cayambe", stars:4, comment:"Cajas resistentes y a medida. Cumplen plazos de entrega."}
       ] },
-    { id:"c1", name:"Bloom Wholesale LLC", type:"comprador", location:"Miami", country:"EE. UU.", verified:true,
+    { id:"p4", name:"EcoNutrientes S.A.", type:"proveedor", location:"Ambato, Tungurahua", country:"Ecuador", category:"insumos", spec:"Bioinsumos y nutrición vegetal", verified:true, certs:["Agrocalidad"],
       reviews:[
-        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:5, comment:"Pagos puntuales y pedidos serios."}
+        {author:"Flores del Cotopaxi", role:"Finca · Salcedo", stars:5, comment:"Bioinsumos efectivos y asesoría técnica permanente."}
       ] },
-    { id:"c2", name:"Tulip & Co B.V.", type:"comprador", location:"Ámsterdam", country:"Países Bajos", verified:true,
+
+    // Compradores
+    { id:"c1", name:"Bloom Wholesale LLC", type:"comprador", location:"Miami, Florida", country:"EE. UU.", category:"rosas", spec:"Importador de rosas premium", verified:true, certs:["Tax ID EE. UU."],
       reviews:[
-        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:4, comment:"Buen volumen, paga al día."}
+        {author:"Rosas de la Sierra S.A.", role:"Finca · Tabacundo", stars:5, comment:"Pagos puntuales y pedidos serios. Excelente comunicación."}
       ] },
-    { id:"c3", name:"Nordic Flora AB", type:"comprador", location:"Estocolmo", country:"Suecia", verified:true,
+    { id:"c2", name:"Tulip & Co B.V.", type:"comprador", location:"Ámsterdam", country:"Países Bajos", category:"verano", spec:"Importador de flores de verano", verified:true, certs:["KvK NL"],
       reviews:[
-        {author:"GreenValley Ecuador", role:"Finca · El Quinche", stars:5, comment:"Comunicación fluida, pago puntual."}
+        {author:"Hacienda La Rosaleda", role:"Finca · Latacunga", stars:4, comment:"Buen volumen de compra y pago al día."}
       ] },
-    { id:"c4", name:"Atlas Flowers Trading", type:"comprador", location:"Dubái", country:"EAU", verified:false,
-      reviews:[] }
+    { id:"c3", name:"Nordic Flora AB", type:"comprador", location:"Estocolmo", country:"Suecia", category:"follajes", spec:"Importador de rosas y follajes", verified:true, certs:["VAT SE"],
+      reviews:[
+        {author:"GreenValley Ecuador", role:"Finca · El Quinche", stars:5, comment:"Comunicación fluida y pago puntual."}
+      ] },
+    { id:"c4", name:"Florimex Trading", type:"comprador", location:"Dubái", country:"EAU", category:"rosas", spec:"Importador de rosas y flores de verano", verified:false, certs:[],
+      reviews:[] },
+    { id:"c5", name:"Andes Flower Imports", type:"comprador", location:"Nueva York", country:"EE. UU.", category:"tropicales", spec:"Importador de tropicales y exóticas", verified:true, certs:["Tax ID EE. UU."],
+      reviews:[
+        {author:"Andina Floral Group", role:"Finca · Santo Domingo", stars:5, comment:"Cumple especificaciones sin sorpresas y paga puntual."}
+      ] }
   ];
 
   var TYPE_LABEL = { finca:"Finca", proveedor:"Proveedor", comprador:"Comprador" };
@@ -380,13 +523,14 @@
   function initials(n){ var p = n.replace(/[^\wÁÉÍÓÚáéíóúñÑüÜ\s]/g,"").split(/\s+/).filter(Boolean); return ((p[0]||"")[0]||"") + ((p[1]||"")[0]||""); }
 
   /* ----- Directory ----- */
-  var state = { type:"all", query:"" };
+  var state = { type:"all", category:"all", query:"" };
 
   function matches(c){
     if(state.type!=="all" && c.type!==state.type) return false;
+    if(state.category!=="all" && c.category!==state.category) return false;
     if(state.query){
       var q = state.query.toLowerCase();
-      var hay = (c.name+" "+c.location+" "+c.country+" "+TYPE_LABEL[c.type]).toLowerCase();
+      var hay = (c.name+" "+c.location+" "+c.country+" "+c.spec+" "+TYPE_LABEL[c.type]+" "+(CAT[c.category]||"")).toLowerCase();
       if(hay.indexOf(q) === -1) return false;
     }
     return true;
@@ -394,7 +538,7 @@
 
   function render(){
     var list = companies.filter(matches);
-    document.getElementById("count").innerHTML = "<strong>" + list.length + "</strong> resultado" + (list.length===1?"":"s");
+    document.getElementById("count").innerHTML = "<strong>" + list.length + "</strong> resultado" + (list.length===1?"":"s") + (state.category!=="all" ? " · " + CAT[state.category] : "");
     document.getElementById("noResults").classList.toggle("show", list.length===0);
 
     document.getElementById("cards").innerHTML = list.map(function(c){
@@ -402,6 +546,7 @@
       var badge = c.verified
         ? '<span class="verified">✓ Verificada</span>'
         : '<span class="verified pending">● En revisión</span>';
+      var certs = (c.certs||[]).map(function(x){ return '<span class="cert">'+esc(x)+'</span>'; }).join("");
       return '<article class="card">' +
         '<div class="card-top">' +
           '<div class="avatar '+c.type+'" aria-hidden="true">'+esc(initials(c.name))+'</div>' +
@@ -411,7 +556,8 @@
             '<div class="loc">'+esc(c.location)+' · '+esc(c.country)+'</div>' +
           '</div>' +
         '</div>' +
-        badge +
+        '<p class="spec">'+esc(c.spec)+'</p>' +
+        '<div class="badge-row">'+badge+certs+'</div>' +
         '<div class="rating"><span aria-hidden="true">'+stars(a)+'</span>' +
           '<span class="num">'+(a? a.toFixed(1):"—")+'</span>' +
           '<span class="cnt">('+c.reviews.length+')</span>' +
@@ -432,6 +578,7 @@
       render();
     });
   });
+  document.getElementById("catSelect").addEventListener("change", function(){ state.category = this.value; render(); });
   document.getElementById("searchInput").addEventListener("input", function(){ state.query = this.value.trim(); render(); });
   document.getElementById("searchForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -449,10 +596,10 @@
     document.getElementById("companyTitle").textContent = c.name;
     document.getElementById("companySub").innerHTML =
       (c.verified ? '<span class="verified">✓ Verificada</span> ' : '<span class="verified pending">● En revisión</span> ') +
-      esc(c.location + " · " + c.country);
+      esc(c.location + " · " + c.country + " — " + c.spec);
     var list = document.getElementById("reviews");
     if(!c.reviews.length){
-      list.innerHTML = '<div class="empty">Todavía no tiene reseñas. Sé la primera persona en calificar.</div>';
+      list.innerHTML = '<div class="empty">Todavía no tiene reseñas. Sé la primera contraparte en calificar.</div>';
     } else {
       list.innerHTML = c.reviews.slice().reverse().map(function(r){
         return '<div class="review">' +
@@ -501,7 +648,7 @@
     currentId = id;
     var you = c.type === "comprador" ? "finca / proveedor" : "comprador";
     document.getElementById("rateTitle").textContent = "Calificar a " + c.name;
-    document.getElementById("rateSub").textContent = "Calificás como " + you + ". Es simple: elegí las estrellas y contanos.";
+    document.getElementById("rateSub").textContent = "Calificás como " + you + ". Elegí las estrellas y contanos tu experiencia.";
     document.getElementById("rateComment").value = "";
     buildStars();
     rateDialog.showModal();
